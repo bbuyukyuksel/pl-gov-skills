@@ -1,0 +1,21 @@
+{
+  "name": "pl-gov",
+  "version": "0.1.0",
+  "description": "Skills for foreigners dealing with Polish administration: e-Doręczenia, job loss / new job (voivode, labour office KRB), meldunek, ZUS and tax office checks.",
+  "author": {
+    "name": "bbuyukyuksel",
+    "url": "https://github.com/bbuyukyuksel"
+  },
+  "license": "MIT",
+  "keywords": [
+    "poland",
+    "gov",
+    "foreigners",
+    "zus",
+    "meldunek",
+    "blue-card",
+    "e-doreczenia"
+  ],
+  "homepage": "https://github.com/bbuyukyuksel/pl-gov-skills",
+  "repository": "https://github.com/bbuyukyuksel/pl-gov-skills"
+}

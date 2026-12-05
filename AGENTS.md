@@ -1,0 +1,22 @@
+# pl-gov-skills: agent instructions
+
+This file is for AI agents that read `AGENTS.md` but have no native "skills" support (Cursor, GitHub Copilot, Gemini CLI, Aider, etc.). Agents with skill support (Claude Code, Codex) load `skills/*/SKILL.md` directly.
+
+When the user asks for help with Polish administration as a foreigner, open the matching `SKILL.md` below and follow it. **Always read `pl-gov-basics` first.**
+
+## Skills
+
+- [pl-gov-basics](skills/pl-gov-basics/SKILL.md): ground rules (who does what, verifying sources, case folder/log, browser tips for gov portals). Read first.
+- [pl-check-box](skills/pl-check-box/SKILL.md): the e-Doręczenia mailbox. Create it, read letters, find an authority's official address, send signed letters, file the proofs.
+- [pl-notify-job-change](skills/pl-notify-job-change/SKILL.md): job loss or new job.
+  - Voivode notice for work-linked permits (Blue Card etc.) and labour-office unemployed registration.
+  - KRB field notes: [KRB.md](skills/pl-notify-job-change/KRB.md).
+- [pl-register-address](skills/pl-register-address/SKILL.md): meldunek. Check the PESEL register, validate the lease documents, online vs office route, prepare the form, find the office.
+- [pl-check-zus](skills/pl-check-zus/SKILL.md): eZUS / NFZ check and a summary (contributions, insurance titles, ZWUA, eligibility).
+- [pl-check-tax-office](skills/pl-check-tax-office/SKILL.md): e-Urząd Skarbowy check (competent office, PIT-11, Twój e-PIT, arrears, inbox).
+
+Hard rules (repeated from pl-gov-basics):
+- The user logs in, signs, ticks declarations and presses the final send.
+- Never type IBANs, passwords or codes.
+- Verify every authority, address and deadline on an official source.
+- Ask when unsure.

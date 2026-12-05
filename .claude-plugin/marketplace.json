@@ -1,0 +1,13 @@
+{
+  "name": "pl-gov-skills",
+  "owner": {
+    "name": "bbuyukyuksel"
+  },
+  "plugins": [
+    {
+      "name": "pl-gov",
+      "source": "./",
+      "description": "All pl-* skills as one plugin: enable/disable them together."
+    }
+  ]
+}

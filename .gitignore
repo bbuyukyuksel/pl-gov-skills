@@ -1,0 +1,9 @@
+# keep personal case data out of this repo
+documents/
+NOTLAR.md
+CASE_LOG.md
+*.pdf
+*.zip
+.DS_Store
+.pl-gov-skills
+dist/
