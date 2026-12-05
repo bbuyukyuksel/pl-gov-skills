@@ -107,6 +107,7 @@ Ask only for what the user can realistically get and will actually use. A certif
    - Blue Card: a change of employer during the first period may need a notification or a new permit. Single permit: usually a new permit or a change.
    - **Verify on mos.cudzoziemcy.gov.pl and the voivode's site.** Draft the notice/application, send it via `pl-check-box` and file the proofs.
 3. **Ask the new employer for ZUS registration (ZUA)**, then confirm it in eZUS after about 7 days.
+4. **PPK:** the new employer will open a new PPK account (automatically for ages 18–54) unless the user opts out in writing. Decide with the user whether to opt out, transfer the old balance, or leave it. See `pl-check-ppk` section C.
 
 ## Output for the user
 

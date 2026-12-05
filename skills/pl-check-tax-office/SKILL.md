@@ -38,6 +38,10 @@ These rules change yearly. Verify each deadline and amount on podatki.gov.pl for
 
 - Severance pay (odprawa) is taxed as employment income on the PIT-11.
 - Unemployment benefit (zasiłek) is taxable. The labour office issues a PIT-11.
+- PPK:
+  - the employer's PPK contribution is taxable income and is already included on the PIT-11;
+  - an early PPK withdrawal (zwrot) triggers capital-gains tax, withheld by the institution;
+  - see `pl-check-ppk` section D.
 - Several employers in one year means several PIT-11s. A higher bracket or tax-free allowance double-counting can cause a top-up payment; warn the user early.
 
 ## Output
