@@ -20,7 +20,7 @@ Collect and write these into the case log:
    - Who terminated: the employer, mutual agreement, the user resigned, or the contract expired.
 3. **Documents in hand:**
    - Termination letter (wypowiedzenie / porozumienie).
-   - **Świadectwo pracy.** The employer must issue it on the last day (art. 97 KP). If it is missing, draft a polite request to HR.
+   - **Świadectwo pracy.** The employer must hand it over on the last day of employment. If that is objectively impossible, it must post or deliver it **within 7 days** (art. 97 § 1 KP). If it is late, draft a polite request (see A4).
    - Contracts, diplomas plus sworn translations, a ZUS contribution history (see `pl-check-zus`).
 4. **Where the user actually lives** (city/district) and whether they have an active meldunek. Check the PESEL register on gov.pl ("Wgląd do danych w rejestrze PESEL"); see `pl-register-address`.
 
@@ -76,6 +76,28 @@ Collect and write these into the case log:
   - See `pl-check-zus`.
 - Lease: some leases allow early termination on documented job loss. Read the lease.
 - Tax: the employer issues PIT-11 by the end of February. See `pl-check-tax-office`.
+- PPK: the user can see their PPK accounts themselves on MojePPK with login.gov.pl. There's no need to ask the employer. See `pl-check-ppk`.
+
+### A4. Documents to request from the former employer
+
+Ask only for what the user can realistically get and will actually use. A certificate of current employment (zaświadczenie o zatrudnieniu) is pointless once the job has ended; a reference letter only if the user wants one.
+
+| Document | Why | Rule / timing (verify) |
+|---|---|---|
+| **Świadectwo pracy** | labour office (KRB), next employer, leave and seniority | Last day, or posted within 7 days (art. 97 § 1 KP). Correction request within **14 days of receipt**; court within 14 days of a refusal (art. 97 § 2¹ KP). |
+| Final payslip | final salary, odprawa, leave equivalent (ekwiwalent), deductions | With the final payroll |
+| Payslips for the year (PDF) | tax return, proof of income, a mortgage or a visa | Ask before portal access is switched off |
+| **PIT-11** | annual PIT return | By the end of February of the next year. If employment ended during the year, also on a **written request within 14 days** (art. 39 PIT act). Ask for it to go to a private e-mail address or by post. |
+| Private medical care end date | to avoid a gap in cover | if the employer provided it |
+
+**Practical steps:**
+1. Ask the former manager or HR contact who handles payroll after the end of employment, and **ask for an e-mail address**. Large employers usually have a shared payroll mailbox.
+2. Write one polite e-mail from the user's **private** address, with numbered items and a postal address for the originals.
+3. Record the answers in the case log: promised dates, contact address, what still has to be requested later (e.g. PIT-11 in February).
+4. Set reminders:
+   - świadectwo pracy not arrived about a week after the legal deadline → a gentle follow-up,
+   - when it arrives → check it within 14 days (dates, termination basis, leave used, seniority), then add it to the KRB through PSZ-KRBU.
+5. The user sends every message. The agent drafts them and saves the drafts under `documents/9_temp_drafts/`.
 
 ## B. NEW job
 

@@ -24,7 +24,7 @@ These skills turn your AI coding agent into a careful assistant for exactly that
 
 - 🔎 **finds the competent authority** and its **official** address (including the e-Doręczenia `AE:PL-…` box), checked on the authority's own site;
 - 📄 **checks your documents** before you use them: unsigned annexes, expired leases, missing pages, translation errors;
-- 🧭 **walks the gov portals with you**: praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy;
+- 🧭 **walks the gov portals with you**: praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy, MojePPK;
 - ✍️ **leaves every legal act to you**: you log in, sign with Profil Zaufany and press *send*; the agent never types your IBAN or passwords;
 - 🗂️ **files every proof** (UPO, potwierdzenie wysłania / otrzymania) into a tidy case folder and keeps a running case log.
 
@@ -36,9 +36,10 @@ The skills were written from hands-on use of the real portals, so they include t
 |---|---|---|
 | [`pl-gov-basics`](skills/pl-gov-basics/SKILL.md) | always (loaded first) | Ground rules: the human signs and sends, verify every fact on official sources, case folder and log, browser tips for Angular gov forms |
 | [`pl-check-box`](skills/pl-check-box/SKILL.md) | *"check my e-Doręczenia"*, *"send a letter to the voivode"* | Create the mailbox, read letters (with the **14-day deemed-delivery** rule), find an authority's official address, send signed letters, download the proofs |
-| [`pl-notify-job-change`](skills/pl-notify-job-change/SKILL.md) | *"I lost my job"*, *"I found a new job"* | Voivode notice for work-linked permits (Blue Card, single permit), unemployed registration (KRB) at the labour office, reporting a new job. Field-by-field [KRB notes](skills/pl-notify-job-change/KRB.md) |
+| [`pl-notify-job-change`](skills/pl-notify-job-change/SKILL.md) | *"I lost my job"*, *"I found a new job"* | Voivode notice for work-linked permits (Blue Card, single permit), unemployed registration (KRB) at the labour office, documents to request from the former employer (świadectwo pracy, payslips, PIT-11) with legal deadlines, reporting a new job. Field-by-field [KRB notes](skills/pl-notify-job-change/KRB.md) |
 | [`pl-register-address`](skills/pl-register-address/SKILL.md) | *"do I have meldunek?"*, *"register my address"* | Check the PESEL register, validate the lease and annexes, merge them into one PDF, choose online or office (online is **PL/EU/EFTA only**), prepare the form, find the office |
 | [`pl-check-zus`](skills/pl-check-zus/SKILL.md) | *"check my ZUS"*, *"am I insured?"* | Contribution history, insurance titles, employer deregistration (ZWUA), NFZ status, the **365 days / 18 months** benefit test, a written summary |
+| [`pl-check-ppk`](skills/pl-check-ppk/SKILL.md) | *"where is my PPK?"*, *"what happens to my PPK now?"* | All PPK accounts on MojePPK via login.gov.pl: institution, employer, own / employer / state contributions, value; explains what happens after a job ends, **no need to ask HR** |
 | [`pl-check-tax-office`](skills/pl-check-tax-office/SKILL.md) | *"which urząd skarbowy?"*, *"my PIT"* | Competent tax office, PIT-11s, Twój e-PIT, balance and arrears, e-US inbox |
 
 ## Install
@@ -151,6 +152,7 @@ Pull my ZUS history for the last two years and tell me if I qualify for unemploy
 I moved flats. Here is the new rental agreement; can I register my address online?
 Anything new in my e-Doręczenia inbox? Summarise it and list the deadlines.
 Which tax office am I under, and have all my PIT-11s arrived?
+I left my job last month. What should I still get from my old employer, and is my PPK money safe?
 ```
 
 A typical job-loss run:
@@ -163,6 +165,8 @@ flowchart LR
   C --> D
   A --> E[ZUS / NFZ check]
   A --> F[Meldunek check]
+  A --> H[Former employer:<br/>świadectwo, payslips, PIT-11]
+  A --> I[MojePPK check]
   D --> G[Case log + dated reminders]
 ```
 
