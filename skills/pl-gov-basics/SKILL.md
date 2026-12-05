@@ -1,0 +1,98 @@
+---
+name: pl-gov-basics
+description: Shared ground rules for helping a foreigner living in Poland with Polish government portals (gov.pl, Profil Zaufany, e-Doręczenia, ZUS PUE/eZUS, praca.gov.pl, e-Urząd Skarbowy, voivode offices). Read this before any other pl-* skill, or when the user asks for help with Polish bureaucracy, residence permits, meldunek, ZUS, the tax office or the labour office.
+---
+
+# Polish government paperwork for foreigners: ground rules
+
+The other `pl-*` skills build on this one. Read it first.
+
+## 1. Who does what
+
+| Claude | User |
+|---|---|
+| Researches the procedure on official sites and reads the user's documents | Logs in (login.gov.pl, Profil Zaufany, eZUS, bank) |
+| Fills web forms in the browser and drafts letters | Signs (Profil Zaufany / qualified signature) |
+| Shows a full summary before anything is sent | Ticks declarations, consents and terms checkboxes, then presses the final send/sign |
+| Downloads and files the proofs, and updates the case log | Types bank numbers (IBAN) and any password/code |
+
+- Never type an IBAN, password, SMS code or card number into a form, even if the user pastes it in chat. Tell the user which field to fill and wait.
+- Ask whenever a fact is uncertain. Never guess an authority, a deadline, an address or a legal basis.
+- Reply in the user's language. Polish legal terms stay in Polish, with a short explanation.
+
+## 2. Intake: collect this once, store it in the case log
+
+- Citizenship; EU/EFTA or not. This matters: several e-services are **only for PL/EU/EFTA citizens** (e.g. online zameldowanie).
+- Residence title: permit type (e.g. Blue Card = zezwolenie na pobyt czasowy, art. 127 ustawy o cudzoziemcach), card number, the issuing **voivode** (printed on the card), and the validity date.
+- PESEL, current address, city/district (dzielnica), and whether there is an active meldunek.
+- Whether the user has Profil Zaufany and an e-Doręczenia address (`AE:PL-…`).
+- Employer(s): legal name, registered seat, KRS/NIP, dates, termination type.
+- Family members living with the user (needed for insurance and benefits).
+
+## 3. Verify, don't remember
+
+Laws change; in 2025, for example, a new labour-market act replaced the 2004 one. For every deadline, authority or address:
+1. Find it on an **official** source: gov.pl, the authority's own site, isap.sejm.gov.pl, psz.praca.gov.pl, zus.pl or mos.cudzoziemcy.gov.pl.
+2. Quote the source URL in the case log.
+3. If two official sources disagree, or the case is unusual, say so and ask the user. Mention the help lines: Zielona Linia 19524 (labour office), ZUS COT 22 560 16 00, KIS 22 330 03 30 (tax), and the voivode office infoline.
+
+**Recipient e-Doręczenia addresses:**
+- Take them only from the authority's own website, or from the Baza Adresów Elektronicznych search inside the e-Doręczenia mailbox.
+- Never take one from a third-party page.
+- Check that the name matches exactly (e.g. "MAZOWIECKI URZĄD WOJEWÓDZKI W WARSZAWIE").
+
+## 4. Case folder and log
+
+Work in a dedicated case folder. Never put case data into a skills repo.
+
+```
+CASE_LOG.md                   master log: personal data, done/pending, decisions, sources, next deadlines
+documents/
+  README.md                   short legend of the folders below
+  1_source_documents/         the user's originals and official downloads: never modify
+    01_identity_residence/    passport, karta pobytu, decisions, driving licence
+    02_employer_<name>/       contract, termination letter (wypowiedzenie), świadectwo pracy
+    03_ZUS/                   contribution reports (eZUS), insurance confirmations
+    04_education/             diplomas plus sworn translations (tłumaczenie przysięgłe)
+    05_work_history/          one file per previous employer, numbered 01_, 02_ … chronologically
+    06_housing/               lease (umowa najmu), annexes, handover protocol
+    07_tax/<year>/            PIT-11, PIT-40A, decisions
+  2_submissions/              one folder per submission: keep forever
+    NN_<authority>_<topic>_<YYYY-MM-DD>/
+      sent/                   exactly what was sent (signed PDFs + attachments)
+      proofs/                 UPO / potwierdzenie wysłania / potwierdzenie otrzymania / ZIP
+      received/               replies, decisions, summons
+  3_ready_packages/           derived, reusable files (merged/compressed PDFs, summaries)
+  9_temp_drafts/              unsigned drafts, intermediate outputs (disposable)
+```
+
+- **Naming:**
+  - Use `What_Who_Date_STATE.pdf`, e.g. `Umowa_najmu_2025-09-01_PODPISANA.pdf`.
+  - Put SIGNED / UNSIGNED / ORIGINAL / TRANSLATION in the name.
+  - Unsigned versions go to `9_temp_drafts/`.
+- **Originals:** copy files from Downloads. Never move or delete the user's originals. If two files look the same, compare hashes and keep one.
+- **Log:** at the end of each session, update `CASE_LOG.md`: what was done (with timestamps and message IDs), decisions and why, open questions, dated reminders. If the user already keeps a log under another name, use theirs.
+
+## 5. Browser automation tips for gov portals (Angular/Material forms)
+
+- Do the login, signature and SMS steps by hand-off: navigate, then tell the user exactly what to click, then wait.
+- Autocomplete fields (street, locality, school, profession) accept **dictionary values only**:
+  - Focus the input with JS, then type with the real keyboard (`computer type`). Synthetic `input` events often don't trigger the suggestions.
+  - Pick a `mat-option`. If nothing matches, leave the field empty and attach a document instead.
+- Material selects: click the `mat-select`, then click the `mat-option` with the right text.
+- File uploads:
+  - Use `find` to get the hidden `<input type=file>` ref and `file_upload` it.
+  - **Never click the "Dodaj załącznik" button**: it opens a native picker the agent can't control.
+- Before a final step, read back the whole form with `get_page_text` and show the user a table of every value.
+- Big PDFs: portals often cap file size (praca.gov.pl: 4 MB per file / 24 MB total).
+  - Recompress scans: in a venv, use pypdf + Pillow, resize images to about 1800 px, JPEG quality about 70.
+  - Check that the result is still readable before uploading.
+- Sessions time out after about 30 min. Click "przedłuż sesję" when it is offered, and save drafts ("Zapisz dane") where the portal allows it.
+
+## 6. Related skills
+
+- `pl-check-box`: the e-Doręczenia mailbox (set up, read, collect proofs).
+- `pl-notify-job-change`: job loss or new job (voivode notice and labour office / KRB registration).
+- `pl-register-address`: meldunek (zameldowanie / wymeldowanie).
+- `pl-check-zus`: contributions, insurance status, health insurance, sick pay, summary.
+- `pl-check-tax-office`: e-Urząd Skarbowy, the competent tax office, PIT-11 / PIT-37, arrears.

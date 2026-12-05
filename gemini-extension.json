@@ -1,0 +1,6 @@
+{
+  "name": "pl-gov",
+  "version": "0.1.0",
+  "description": "Skills for foreigners dealing with Polish administration (e-Doręczenia, job loss/new job, meldunek, ZUS, tax office).",
+  "contextFileName": "AGENTS.md"
+}
