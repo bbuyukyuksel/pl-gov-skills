@@ -13,6 +13,7 @@ When the user asks for help with Polish administration as a foreigner, open the 
   - KRB field notes: [KRB.md](skills/pl-notify-job-change/KRB.md).
 - [pl-register-address](skills/pl-register-address/SKILL.md): meldunek. Check the PESEL register, validate the lease documents, online vs office route, prepare the form, find the office.
 - [pl-check-zus](skills/pl-check-zus/SKILL.md): eZUS / NFZ check and a summary (contributions, insurance titles, ZWUA, eligibility).
+- [pl-check-ppk](skills/pl-check-ppk/SKILL.md): MojePPK check (all PPK accounts via login.gov.pl, institution, contributions, value, what happens after a job ends).
 - [pl-check-tax-office](skills/pl-check-tax-office/SKILL.md): e-Urząd Skarbowy check (competent office, PIT-11, Twój e-PIT, arrears, inbox).
 
 Hard rules (repeated from pl-gov-basics):
