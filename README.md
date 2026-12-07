@@ -2,7 +2,9 @@
 
 # 🇵🇱 pl-gov-skills
 
-**AI agent skills that help foreigners living in Poland deal with Polish administration: correctly, with the right documents, and with proof of everything.**
+**AI agent skills that help people living in Poland deal with Polish administration: correctly, with the right documents, and with proof of everything.**
+
+**English** · [Türkçe](README.tr.md) · [Polski](README.pl.md) · [Українська](README.uk.md) · [Español](README.es.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills%20(SKILL.md)-blue)
@@ -18,13 +20,15 @@
 
 ---
 
-Changing jobs on a work-linked permit, moving flats, waiting for a PIT-11, or wondering whether you are still insured: as a foreigner in Poland, each of these touches a different office, a different portal and a different deadline, all in Polish.
+Renewing a residence permit, changing jobs, moving flats, filing your PIT, sick leave, child benefits, or wondering whether you are still insured: each of these touches a different office, a different portal and a different deadline, all in Polish.
+
+The skills are written for expats and other foreigners first, but they also work for EU citizens, Ukrainians and Poles. Start with `pl-start-here` if you are not sure where to begin.
 
 These skills turn your AI coding agent into a careful assistant for exactly that. The agent:
 
 - 🔎 **finds the competent authority** and its **official** address (including the e-Doręczenia `AE:PL-…` box), checked on the authority's own site;
 - 📄 **checks your documents** before you use them: unsigned annexes, expired leases, missing pages, translation errors;
-- 🧭 **walks the gov portals with you**: praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy (incl. PIT-38), MojePPK;
+- 🧭 **walks the gov portals with you**: MOS, praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy, biznes.gov.pl, MojePPK;
 - ✍️ **leaves every legal act to you**: you log in, sign with Profil Zaufany and press *send*; the agent never types your IBAN or passwords;
 - 🗂️ **files every proof** (UPO, potwierdzenie wysłania / otrzymania) into a tidy case folder and keeps a running case log.
 
@@ -197,7 +201,7 @@ For the browser steps the agent needs browser control, e.g. [Claude in Chrome](h
 ## Safety & privacy
 
 - **The agent never signs, never sends without your explicit go-ahead, and never types bank numbers, passwords or SMS codes.** Declarations made under criminal liability (art. 233 KK) are ticked by you.
-- **Your data stays local.** Everything is filed on your machine. This repo contains no personal data, and `.gitignore` blocks `documents/`, case logs and PDFs if you work inside a clone.
+- **Your files stay on your machine, but the agent reads them.** Whatever the agent reads (residence card, contracts, payslips, tax forms) is sent to the AI provider you use. You decide what to share, and **you are responsible for it under GDPR** (and KVKK or other laws that apply to you). This repo contains no personal data, and `.gitignore` blocks `documents/`, case logs and PDFs if you work inside a clone.
 - **Not legal advice.** Polish law and portals change often; in 2025, for example, a new labour-market act replaced the 2004 one. The skills make the agent **verify every deadline, authority and address on official sources** and cite them. Facts marked "at the time of writing" are from late 2026. When in doubt, call:
   - Zielona Linia **19524** (labour office),
   - ZUS **22 560 16 00**,
@@ -208,7 +212,7 @@ For the browser steps the agent needs browser control, e.g. [Claude in Chrome](h
 
 - Every skill is **signed with a date**: a `Verified <date> · review after <date>` line under its title, mirrored in its front matter (`metadata.last-verified`, `review-after`, `version`, and `valid-for-tax-year` for tax skills). `python3 tools/validate_skills.py` lists them and keeps the two in sync.
 - The agent **mentions that date once** per case, re-verifies on the official source whatever it is about to rely on for a submission or payment (everything, if the skill is past its review date or the tax year differs), and **asks you only if something changed**. Drafts carry a "Rules as of <date>" footer.
-- **Official sources are watched**, not just stored ([`sources/manifest.json`](sources/manifest.json)): fixed documents by hash and HTTP headers (local copies of the current tax forms in `sources/forms/`), the PIT act by its list of amending acts in the Sejm ELI API, and the MF form pages by their links, so a new form variant or tax year shows up. A weekly GitHub Action opens or updates an issue.
+- **Official sources are watched**, not just stored ([`sources/manifest.json`](sources/manifest.json)): fixed documents by hash and HTTP headers (local copies of the current tax forms in `sources/forms/`), every act the skills rely on by its list of amending acts in the Sejm ELI API, official pages by the key sentences the skills rely on, and the MF form pages by their links, so a new form variant or tax year shows up. A weekly GitHub Action opens or updates an issue. Each new skill has a verification log with the quoted source text in `sources/verification/`.
 - **Releases** are tagged (`vX.Y.Z`) with zips and SHA-256 checksums; see [CHANGELOG.md](CHANGELOG.md). Updating: `git pull` (symlink installs follow), `/plugin update` in Claude Code, or download the release zips.
 
 ## Privacy
@@ -233,9 +237,10 @@ tests/golden/                   synthetic cases with expected findings (regressi
 
 Issues and PRs are very welcome, especially:
 - other voivodeships and cities (offices, booking systems, e-Doręczenia addresses),
-- other residence titles (single permit, student, family reunification, CUKR),
+- procedures not covered yet (permanent residence, citizenship, driving licence, car registration…),
 - portal changes ("this screen looks different now"),
-- rule changes, with the official source and the date you checked.
+- rule changes, with the official source and the date you checked,
+- translations of this README (see [`README.tr.md`](README.tr.md) for the format; the English version is the reference).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: official sources only, **no personal data** (the scanner, hooks and CI block it), and bump the skill's version and `last-verified` date. Developers can let their agent prepare the PR (see `pl-gov-basics` §7); it shows you the diff and waits for your OK.
 

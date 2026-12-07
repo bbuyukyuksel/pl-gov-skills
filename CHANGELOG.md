@@ -15,6 +15,7 @@ Repo versions follow SemVer (`.claude-plugin/plugin.json`). Each skill also has 
   - `pl-start-business` (JDG eligibility by residence title, CEIDG, tax forms, ZUS 2026, VAT, KSeF).
 - **Source watch:** new `page` kind (key phrases on official HTML pages); 80 sources watched, incl. 20+ acts via ELI; gzip-safe requests.
 - `pl-gov-basics` intake no longer assumes a Blue Card; related-skills list extended.
+- **README in Turkish, Polish, Ukrainian and Spanish** (`README.<lang>.md`, language switcher on top; English stays the reference). The validator checks that each translation lists every skill and warns when it was made for an older version. README now says clearly that what the agent reads goes to the user's AI provider and that the user is responsible for it under GDPR / KVKK.
 - Privacy scan now covers untracked files too; `nbp_rate.py` uses Decimal and fails clearly; `install.sh` only touches its own links and removes stale ones.
 
 ## 0.4.0 — 2026-12-07

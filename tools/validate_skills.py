@@ -13,8 +13,11 @@ Per skill (skills/<name>/SKILL.md), errors on:
   tax-year not YYYY; a metadata.sources id missing from sources/manifest.json; the freshness line in
   the body not matching the front matter; a relative Markdown link that does not resolve.
 Repo-wide errors: plugin.json / gemini-extension.json / top CHANGELOG entry versions differ; a manifest
-  local_copy missing or not matching its sha256; manifest used_by disagreeing with the skills' sources.
-Warnings (exit 0): review-after has passed, so the skill is due for re-verification.
+  local_copy missing or not matching its sha256; manifest used_by disagreeing with the skills' sources;
+  a translated README (README.<lang>.md) missing a skill, its "<!-- translation-of: X.Y.Z -->" marker,
+  or a link to README.md; README.md not linking to every translation.
+Warnings (exit 0): review-after has passed, so the skill is due for re-verification; a translated README
+  made for an older repo version (still fine to ship, but worth updating).
 Only stdlib. Exit 1 on errors, 2 on usage / git errors.
 """
 import datetime as dt, hashlib, json, os, re, subprocess, sys
@@ -238,6 +241,27 @@ def main(argv):
                 errors.append(f"manifest {sid}: local_copy does not match its sha256 (run check_sources.py --update)")
         if set(s.get("used_by", [])) != used.get(sid, set()):
             errors.append(f"manifest {sid}: used_by {sorted(s.get('used_by', []))} but cited by {sorted(used.get(sid, set()))}")
+    names, repo_v = skill_names(), vers.get(".claude-plugin/plugin.json")
+    files = git("ls-files").splitlines() if INDEX else os.listdir(ROOT)
+    translations = sorted(f for f in files if re.fullmatch(r"README\.[a-z]{2}(?:-[A-Z]{2})?\.md", f))
+    main_readme = read("README.md") or ""
+    for f in translations:
+        t = read(f) or ""
+        missing = [n for n in names if f"skills/{n}/SKILL.md" not in t]
+        if missing:
+            errors.append(f"{f}: skills missing from the translation: {', '.join(missing)}")
+        m = re.search(r"<!-- translation-of: (\d+\.\d+\.\d+) -->", t)
+        if not m:
+            errors.append(f"{f}: no '<!-- translation-of: X.Y.Z -->' marker")
+        elif repo_v and m.group(1) != repo_v:
+            warnings.append(f"{f}: translated for {m.group(1)}, repo is {repo_v}; compare with README.md")
+        if "(README.md)" not in t:
+            errors.append(f"{f}: no link back to README.md")
+        if f"({f})" not in main_readme:
+            errors.append(f"README.md: language switcher does not link to {f}")
+    for f in sorted(set(re.findall(r"\((README\.[a-z]{2}(?:-[A-Z]{2})?\.md)\)", main_readme))):
+        if f not in translations:
+            errors.append(f"README.md: language switcher links to {f}, which does not exist")
     for w in warnings:
         print("WARN", w)
     for e in errors:
