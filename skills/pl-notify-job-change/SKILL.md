@@ -1,9 +1,16 @@
 ---
 name: pl-notify-job-change
 description: Guide a foreigner in Poland through what must be reported when they LOSE a job or START a new one - notifying the voivode for work-linked residence permits (EU Blue Card, single permit), registering as unemployed at the labour office (KRB on praca.gov.pl, zasiłek, NFZ cover), and reporting a new job to the labour office. Collects the right documents, picks the competent authority and verifies its official address first. Use on "I lost my job", "I was fired / laid off", "my contract ended", "I found a new job", "register as unemployed", "notify the voivode".
+metadata:
+  version: "1.1.0"
+  last-verified: "2026-12-05"
+  review-after: "2027-06-05"
 ---
 
 # Job loss or new job: who to notify, with what, by when
+
+> **Verified 2026-12-05** · review after 2027-06-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first. Sending letters is covered by `pl-check-box`. The KRB form details are in [KRB.md](KRB.md).
 

@@ -1,9 +1,16 @@
 ---
 name: pl-check-ppk
 description: Polish PPK (Pracownicze Plany Kapitałowe, employee capital plan) for foreigners. Check all PPK accounts yourself on MojePPK (rachunek.mojeppk.pl, login.gov.pl) - institution, employer, own / employer / state contributions, value, last contribution; get first access to the financial institution's own portal; what happens to PPK after a job ends and at a new employer (enrolment, opt-out declaration, re-enrolment, transfer); tax and ZUS effects (PIT-11, early withdrawal deductions); options when leaving Poland. Use on "check my PPK", "where is my PPK", "how much is in my PPK", "PPK login", "PPK at my new job", "opt out of PPK", "withdraw PPK", "PPK if I leave Poland".
+metadata:
+  version: "1.0.0"
+  last-verified: "2026-12-05"
+  review-after: "2027-03-01"
 ---
 
 # PPK check (MojePPK)
+
+> **Verified 2026-12-05** · review after 2027-03-01 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first.
 

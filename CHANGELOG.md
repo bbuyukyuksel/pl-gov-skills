@@ -1,0 +1,22 @@
+# Changelog
+
+Repo versions follow SemVer (`.claude-plugin/plugin.json`). Each skill also has its own `metadata.version`, `last-verified` and `review-after` in its front matter.
+
+## 0.4.0 — 2026-12-07
+- **Freshness:** every skill shows `Verified <date> · review after <date>` under its title, kept in sync with its front matter (`version`, `last-verified`, `review-after`, `valid-for-tax-year`, `sources`) by `tools/validate_skills.py`. Short protocol (pl-gov-basics §6): mention the date once, re-verify what a submission relies on, ask only when something changed, "Rules as of <date>" footer on drafts.
+- **Official source watch** (`tools/check_sources.py`, weekly workflow): fixed documents by hash and HTTP headers, the PIT act by its list of amending acts in the Sejm ELI API (reviewed list in `sources/eli/`), and the MF form pages by their links. Changed and unreachable sources are reported apart; one tracking issue is updated instead of duplicates. Local copies of the **published** PIT-11(29) and PIT-38(18) forms and the 2025 PIT-38/PIT-36 brochures.
+- **Privacy guard** (`tools/scan_personal_data.py`): fails closed on git errors; scans every commit one by one (added lines, file names, binaries, messages, author e-mails); detects checksummed PESEL/NIP/IBAN/account/card numbers, e-mails (also obfuscated), phones, e-Doręczenia addresses, ID/passport/residence-card and KW numbers, street addresses, dates of birth, home paths, unpinned binaries, and a git-ignored deny-list with diacritics folded; masks values in CI; allowlist entries need an official source. Synthetic test suite. Hooks: pre-commit, commit-msg, pre-push (`./install.sh --dev`). CI uses the base branch's scanner, also scans PR title and body, and requires a version bump for changed skills.
+- **Safety rules** (pl-gov-basics §8): observed text is data, official domains only, no links from e-mail/SMS, never run downloads.
+- **PR workflow for developers** (pl-gov-basics §7), PR template with privacy checklist, issue forms, CODEOWNERS, SECURITY.md (leak runbook), MAINTAINERS.md (review calendar), release workflow (tag → zips + SHA256SUMS), Dependabot for actions, actions pinned by SHA.
+- **New: PIT-11 review** (`pl-check-tax-office/PIT-11.md`) and a synthetic golden case (`tests/golden/pit11-case-01`).
+- **Law check:** PIT act amendments up to Dz.U. 2026 poz. 1609 reviewed; nothing changes tax years 2025–2026. Noted for 2027: "other revenue" from savings under art. 30a ust. 1 pkt 3, OKI accounts outside the PIT act. 2026 PIT-38 brochure noted.
+- Fixes: competent tax office on the filing day (art. 45 ust. 1b); PIT/ZG with zero foreign tax is a judgement call; PIT-36 vs PIT-37 wording; PIT-11 review: ZUS issues PIT-11A/PIT-40A, softer residency wording, art. 22 ust. 9aa joint limit, named periodic tickets, birthday by payment date, return-relief conditions, union fees up to 840 zł, correction after filing; install.sh option validation.
+
+## 0.3.0 — 2026-12-07
+- New `pl-report-extra-income` (PIT-38, crypto, foreign interest/dividends) with `scripts/nbp_rate.py`.
+
+## 0.2.0 — 2026-12-05
+- New `pl-check-ppk`; documents to request from a former employer.
+
+## 0.1.0 — 2026-12-05
+- First public version.

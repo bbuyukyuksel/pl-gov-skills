@@ -1,0 +1,1 @@
+Use the pl-check-tax-office skill (PIT-11.md). Check this PIT-11 for tax year 2025 against the payslips and the ZUS summary in input/. Report field by field: OK / explained / error, and draft what should be sent to the employer.

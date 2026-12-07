@@ -1,9 +1,16 @@
 ---
 name: pl-check-box
 description: Set up, check and use a Polish e-Doręczenia (e-delivery) mailbox for a foreigner - create the personal box (AE:PL-… address), read new official letters, find an authority's official e-Doręczenia address, send a signed letter, and download/file the potwierdzenie wysłania / otrzymania proofs. Use when the user says "check my box", "e-Doręczenia", "did the office answer", or needs to send a letter to a Polish authority electronically.
+metadata:
+  version: "1.0.0"
+  last-verified: "2026-12-05"
+  review-after: "2027-06-05"
 ---
 
 # e-Doręczenia mailbox: set up, check, send, collect proofs
+
+> **Verified 2026-12-05** · review after 2027-06-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first for the shared rules.
 

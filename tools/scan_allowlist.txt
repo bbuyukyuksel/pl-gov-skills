@@ -1,0 +1,9 @@
+# Public values the personal-data scanner ignores (substring match). Never put private data here.
+# Every entry MUST end with "# <official source URL>"; entries without one fail the scan.
+# Changes to this file need a maintainer review (CODEOWNERS); CI uses the base branch's copy.
+noreply@anthropic.com  # https://docs.anthropic.com/en/docs/claude-code (commit co-author trailer)
+users.noreply.github.com  # https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address
+bbuyukyuksel  # https://github.com/bbuyukyuksel (public repository owner handle)
+22 560 16 00  # https://www.zus.pl/o-zus/kontakt/centrum-obslugi-telefonicznej-cot-
+22 330 03 30  # https://www.podatki.gov.pl/krajowa-informacja-skarbowa/
+801 055 055  # https://www.podatki.gov.pl/krajowa-informacja-skarbowa/

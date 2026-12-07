@@ -8,6 +8,7 @@
 #   ./install.sh --zip               # dist/<skill>.zip for ChatGPT / claude.ai upload
 #   ./install.sh --copy ...          # copy instead of symlink (default: symlink, so `git pull` updates)
 #   ./install.sh --uninstall ...     # remove what this script installed (alias: --disable; --enable = install)
+#   ./install.sh --dev               # contributors: enable the privacy/validation git hooks in this clone
 #   Claude Code users: prefer the plugin (one toggle for all skills), see README.
 set -euo pipefail
 
@@ -38,10 +39,12 @@ while [ $# -gt 0 ]; do
     --copy) MODE=copy ;;
     --uninstall|--disable) ACTION=uninstall ;;
     --enable) ACTION=install ;;
-    --dir) DIRS+=("$2"); shift ;;
-    --project) PROJECT="$2"; shift ;;
+    --dir) [ $# -ge 2 ] || { echo "--dir needs a path" >&2; exit 2; }; DIRS+=("$2"); shift ;;
+    --project) [ $# -ge 2 ] || { echo "--project needs a path" >&2; exit 2; }; PROJECT="$2"; shift ;;
     --zip) ACTION=zip ;;
+    --dev) git -C "$REPO" config core.hooksPath .githooks && echo "git hooks enabled (.githooks: pre-commit, commit-msg, pre-push)"; exit 0 ;;
     -h|--help) sed -n "2,12p" "$0"; exit 0 ;;
+    -*) echo "unknown option: $1 (see --help)" >&2; exit 2 ;;
     *) TARGETS+=("$1") ;;
   esac
   shift

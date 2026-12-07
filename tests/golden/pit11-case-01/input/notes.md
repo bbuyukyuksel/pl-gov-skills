@@ -1,0 +1,3 @@
+- Fictional employee moved to Poland on 2025-02-15, rents a flat here, spouse and child live here, no other job. Commutes inside the same city.
+- Employment ended 2025-10-31. The October salary was paid on 2025-11-10.
+- eZUS "Informacje o podstawach i składkach" for this payer, 2025: emerytalne/rentowe base 96 000,00; chorobowe base 96 000,00 (months 03-10).
