@@ -7,3 +7,4 @@ bbuyukyuksel  # https://github.com/bbuyukyuksel (public repository owner handle)
 22 560 16 00  # https://www.zus.pl/o-zus/kontakt/centrum-obslugi-telefonicznej-cot-
 22 330 03 30  # https://www.podatki.gov.pl/krajowa-informacja-skarbowa/
 801 055 055  # https://www.podatki.gov.pl/krajowa-informacja-skarbowa/
+253 54 50  # https://www.gov.pl/web/profilzaufany/najczesciej-zadawane-pytania2

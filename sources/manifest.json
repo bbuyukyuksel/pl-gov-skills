@@ -91,7 +91,8 @@
       "used_by": [
         "pl-check-tax-office",
         "pl-file-pit37",
-        "pl-report-extra-income"
+        "pl-report-extra-income",
+        "pl-start-business"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 592 and every amending act listed in sources/eli/DU-1991-350.txt reviewed, incl. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542, 1556, 1585, 1586, 1609. None changes the rules in these skills for tax years 2025-2026. Recorded in pl-report-extra-income: from 2027 art. 30a ust. 1 pkt 3 covers 'other revenue' from savings (poz. 1585) and OKI income is outside the act (poz. 1098). Not used by the skills: employer childcare benefit 1000 zl/month (poz. 1123, from 2028).",
       "reviewed": "2026-12-07"
@@ -219,7 +220,8 @@
       "eli": "DU/2025/620",
       "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf",
       "used_by": [
-        "pl-notify-job-change"
+        "pl-notify-job-change",
+        "pl-sick-leave"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 1575 read for art. 62, 63, 67, 218, 239.",
       "reviewed": "2026-12-07"
@@ -231,6 +233,7 @@
       "eli": "DU/2010/1427",
       "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/384/text.pdf",
       "used_by": [
+        "pl-digital-identity",
         "pl-register-address"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 384 read for art. 27, 40-43.",
@@ -345,7 +348,8 @@
       "eli": "DU/1960/168",
       "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1691/text.pdf",
       "used_by": [
-        "pl-deadlines"
+        "pl-deadlines",
+        "pl-residence-permit"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 1691 read for art. 57. No amendments after the consolidated text affect art. 57 as of 2026-12-07; DU/2026/875 (from 2027-01-01) to re-check then.",
       "reviewed": "2026-12-07"
@@ -372,6 +376,835 @@
         "pl-deadlines"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 296 read for art. 1. Latest amendment DU/2024/1965 (24 December) is included in that text.",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "informatization-act",
+      "title": "Ustawa z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne (consolidated Dz.U. 2026 poz. 1241): art. 3 pkt 14-14a, 20a, 20aa, 20ad, 20ae, 20c, 20cb, 20d",
+      "kind": "eli-act",
+      "eli": "DU/2005/565",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1241/text.pdf",
+      "review_notes": "2026-12-07: read for pl-digital-identity; see sources/verification/pl-digital-identity.md",
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mobywatel-act",
+      "title": "Ustawa z dnia 26 maja 2023 r. o aplikacji mObywatel (consolidated Dz.U. 2026 poz. 1232): art. 2, 3, 4, 7, 10, 14",
+      "kind": "eli-act",
+      "eli": "DU/2023/1234",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1232/text.pdf",
+      "review_notes": "2026-12-07: read for pl-digital-identity; see sources/verification/pl-digital-identity.md",
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "gov-pesel-foreigners",
+      "title": "gov.pl: Uzyskaj numer PESEL - usługa dla cudzoziemców (last updated on page 26.03.2026)",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/gov/uzyskaj-numer-pesel-dla-cudzoziemcow",
+      "must_contain": [
+        "Wniosek o nadanie numeru PESEL",
+        "Urzędnik przyjmie twoje zgłoszenie od razu",
+        "dostaniesz powiadomienie o nadaniu numeru PESEL"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pz-faq",
+      "title": "Profil zaufany: Najczęściej zadawane pytania",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/profilzaufany/najczesciej-zadawane-pytania2",
+      "must_contain": [
+        "np. dowód osobisty, paszport, karta pobytu",
+        "Możesz mieć tylko jeden ważny profi zaufany",
+        "ważny polski dowód osobisty lub ważny polski paszport"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pz-security",
+      "title": "Profil zaufany: Bezpieczeństwo",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/profilzaufany/bezpieczenstwo",
+      "must_contain": [
+        "Uważnie czytaj treści SMS-ów",
+        "zablokuj niezwłocznie kartę SIM u operatora",
+        "Sprawdź, czy adres strony internetowej jest poprawny"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mc-zastrzez-pesel",
+      "title": "Ministerstwo Cyfryzacji: Zastrzeż PESEL i ciesz się spokojem",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/cyfryzacja/zastrzez-pesel-i-ciesz-sie-spokojem",
+      "must_contain": [
+        "wziąć kredytu lub pożyczki",
+        "podpisać aktu notarialnego",
+        "korzystaniu z profilu zaufanego"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mc-zastrzez-pesel-app",
+      "title": "Ministerstwo Cyfryzacji: Chroń swoje dane z mObywatelem. Zastrzeż numer PESEL w aplikacji (17.08.2026)",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/cyfryzacja/chron-swoje-dane-z-mobywatelem-zastrzez-numer-pesel-w-aplikacji",
+      "must_contain": [
+        "Ministerstwo Cyfryzacji zaleca, aby domyślnie PESEL był zastrzeżony i tylko tymczasowo cofać zastrzeżenie"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mobywatel-regulamin-49",
+      "title": "Regulamin aplikacji mObywatel 49.0.0",
+      "kind": "file",
+      "url": "https://www.gov.pl/attachment/f6269d9a-5c60-403f-9147-8936fdc38399",
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "sha256": "70ab634d7d893bcaddcf59d20fa4504fe88b64bb67858aad1174bcd00f704309",
+      "bytes": 1300410,
+      "last_modified": "Fri, 07 Nov 2025 06:22:00 GMT",
+      "etag": null,
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "gov-mobywatel",
+      "title": "gov.pl: mObywatel landing page (app + mObywatel.gov.pl website)",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/mobywatel",
+      "must_contain": [
+        "Serwis mObywatel.gov.pl zapewnia m.in.: łatwy dostęp do e-skrzynek pocztowych"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pz-home",
+      "title": "gov.pl: Profil zaufany home (target of /web/gov/zaloz-profil-zaufany)",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/profilzaufany",
+      "must_contain": [
+        "czym jest profil zaufany (pz)"
+      ],
+      "used_by": [
+        "pl-digital-identity"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "health-care-act",
+      "title": "Ustawa z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych (amendments watched via ELI)",
+      "kind": "eli-act",
+      "eli": "DU/2004/2135",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf",
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 1461 read for art. 2, 3, 5 pkt 3 and 31, 49-52, 66-69, 72-76a, 79, 87 ust. 1c. Amending acts after the text reviewed: 2025 poz. 1537 (art. 19a-23i, 42f, 47c, 59b, 106, 154a, 188, 188e), 2025 poz. 1739 (art. 97, 116, 132d), 2026 poz. 26 (art. 87a), 2026 poz. 203 (art. 12, art. 50 ust. 2 pkt 1a repealed, art. 87 ust. 10a; from 2026-03-05), 2026 poz. 791 (art. 49 health card repealed, art. 50 ust. 1 pkt 1 repealed, art. 50 ust. 2 intro and ust. 16 pkt 1 reworded, art. 51 ust. 3 repealed, art. 188e, art. 240), 2026 poz. 972 (art. 31lc-31o), 2026 poz. 986 (art. 42b, 159a, 189b), 2026 poz. 1007 (art. 23e, 97, 102), 2026 poz. 1540 (art. 97, 131d; from 2027-01-01), 2026 poz. 1542 (art. 81 ust. 2zd; from 2027-01-01), 2026 poz. 1556 (new title art. 66 ust. 1 pkt 28e personal assistants, art. 73 pkt 10d, art. 75 ust. 11b; from 2026-12-10), 2026 poz. 1618 (art. 48, 97; from 2026-12-19). None changes the rules used in the skill beyond art. 49/50 (poz. 791), which the skill already reflects.",
+      "used_by": [
+        "pl-check-health-insurance",
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "social-insurance-act",
+      "title": "Ustawa z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych (amendments watched via ELI)",
+      "kind": "eli-act",
+      "eli": "DU/1998/887",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf",
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 1474 read for art. 13 pkt 1, 2, 4 (start/end of employee, contractor and business insurance, which art. 69 ust. 1 u.ś.o.z. points to) and art. 36 ust. 4 (7-day registration). Post-text amendments not reviewed (verify).",
+      "used_by": [
+        "pl-check-health-insurance",
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "nfz-voluntary-insurance",
+      "title": "NFZ: Jak ubezpieczyć się dobrowolnie (contribution for Oct-Dec 2026, entry fee, documents, steps)",
+      "kind": "page",
+      "url": "https://www.nfz.gov.pl/dla-pacjenta/ubezpieczenia-w-nfz/jak-sie-ubezpieczyc-dobrowolnie/",
+      "must_contain": [
+        "z dniem określonym w umowie",
+        "od składki za listopad 2018 r",
+        "cudzoziemcem, który: jest studentem"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "nfz-ewus-red",
+      "title": "NFZ: Co zrobić, gdy eWUŚ wyświetli nas \"na czerwono\"",
+      "kind": "page",
+      "url": "https://www.nfz.gov.pl/dla-pacjenta/ubezpieczenia-w-nfz/e-wus/co-zrobic-gdy-ewus-wyswietli-nas-na-czerwono/",
+      "must_contain": [
+        "Złóż pisemne oświadczenie",
+        "poinformuj nowego pracodawcę",
+        "Nie wystarczy, że już raz ich zgłosiłeś"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "nfz-eu-citizens-in-poland",
+      "title": "NFZ: Leczenie obywateli państw UE/EFTA w Polsce (EKUZ, S1, S2)",
+      "kind": "page",
+      "url": "https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/leczenie-obywateli-panstw-ueefta-w-polsce-/",
+      "must_contain": [
+        "Kartę musisz okazywać podczas każdej wizyty",
+        "musisz go zarejestrować w Twoim oddziale NFZ",
+        "Jeśli masz numer PESEL, placówki będą mogły sprawdzać Twoje prawo do świadczeń elektronicznie"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pacjent-ikp-faq",
+      "title": "pacjent.gov.pl: Internetowe Konto Pacjenta - pytania i odpowiedzi (Jak sprawdzić swoje składki?, Dzieci na IKP)",
+      "kind": "page",
+      "url": "https://pacjent.gov.pl/internetowe-konto-pacjenta/pytania-i-odpowiedzi",
+      "must_contain": [
+        "Twoje ubezpieczenie zdrowotne",
+        "Twoje składki ubezpieczeniowe",
+        "aktualizacja na IKP może trwać do 21 dni"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pacjent-ikp-login",
+      "title": "pacjent.gov.pl: Krok 2 - zaloguj się na Internetowe Konto Pacjenta",
+      "kind": "page",
+      "url": "https://pacjent.gov.pl/krok-2-zaloguj-sie-na-internetowe-konto-pacjenta",
+      "must_contain": [
+        "wybierasz jeden z 4 sposobów logowania się poprzez profil zaufany"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pacjent-ekuz",
+      "title": "pacjent.gov.pl: Potrzebuję EKUZ",
+      "kind": "page",
+      "url": "https://pacjent.gov.pl/potrzebuje-ekuz",
+      "must_contain": [
+        "złożyć wniosek o europejską kartę ubezpieczenia zdrowotnego (ekuz)"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-family-members",
+      "title": "ZUS: Ubezpieczenie członków rodziny (ZCNA, 7 days)",
+      "kind": "page",
+      "url": "https://www.zus.pl/pracujacy/ubezpieczenie-zdrowotne-w-polsce/zasady-podlegania-ubezpieczeniu-zdrowotnemu/ubezpieczenie-czlonkow-rodziny",
+      "must_contain": [
+        "na podstawie przepisów ustawy"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-self-certificates",
+      "title": "ZUS: Samodzielne tworzenie zaświadczeń z danymi z ZUS dla ubezpieczonych (eZUS, mZUS)",
+      "kind": "page",
+      "url": "https://www.zus.pl/baza-wiedzy/o-portalu-pue-/samodzielne-tworzenie-potwierdzen-z-danymi-z-zus/dla-ubezpieczonych",
+      "must_contain": [
+        "na podstawie przepisów ustawy"
+      ],
+      "used_by": [
+        "pl-check-health-insurance"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "foreigners-act",
+      "title": "Ustawa z dnia 12 grudnia 2013 r. o cudzoziemcach (amendments watched via ELI)",
+      "kind": "eli-act",
+      "eli": "DU/2013/1650",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1079/text.pdf",
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 1079 (obwieszczenie 25.07.2025) read for art. 8, 98, 102, 104, 108, 112a, 113, 114, 118-123, 127-134, 195, 211, 229, 230, 235, 237, 240-244, 248, 249, 299. ELI 'Nowelizacje po tekście jednolitym': DU/2025/1794 and DU/2026/203, both read (see separate entries).",
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "foreigners-act-mos-amendment-2025",
+      "title": "Ustawa z dnia 21 listopada 2025 r. o zmianie ustawy o cudzoziemcach oraz niektórych innych ustaw (Dz.U. 2025 poz. 1794): MOS-only filing, art. 105-106l, 108, 112a, 225a-225i, 248",
+      "kind": "eli-act",
+      "eli": "DU/2025/1794",
+      "review_notes": "Fixed published text; needed until a new consolidated text of the foreigners act includes it.",
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "ukraine-wind-down-act-2026",
+      "title": "Ustawa z dnia 23 stycznia 2026 r. (Dz.U. 2026 poz. 203), art. 12: adds art. 113c u.c. (stamp duty not refunded after refusal/discontinuance), art. 299 ust. 6a-7",
+      "kind": "eli-act",
+      "eli": "DU/2026/203",
+      "review_notes": "2026-12-07: read for pl-residence-permit; see sources/verification/pl-residence-permit.md",
+      "used_by": [],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-go-live-notice-2026",
+      "title": "Komunikat MSWiA z 10 kwietnia 2026 r. (M.P. 2026 poz. 370): MOS provisions apply from 27 April 2026",
+      "kind": "eli-act",
+      "eli": "MP/2026/370",
+      "review_notes": "2026-12-07: read for pl-residence-permit; see sources/verification/pl-residence-permit.md",
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "stamp-duty-act",
+      "title": "Ustawa o opłacie skarbowej (amendments watched via ELI)",
+      "kind": "eli-act",
+      "eli": "DU/2006/1635",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1395/text.pdf",
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 1395 read for art. 6, 8, 9 and annex part III pkt 2, 2b, 2d, 3, 4. No post-consolidation amendments listed in ELI.",
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-start-page",
+      "title": "MOS: Jak zacząć? (who may file, signatures, corrections, attachments workflow)",
+      "kind": "page",
+      "url": "https://mos.cudzoziemcy.gov.pl/jak-zaczac/",
+      "must_contain": [
+        "(art. 160 pkt 1, 3, 4 lub 6)",
+        "można dokonać jedynie korekty",
+        "Nie, nie jest do tego uprawniony"
+      ],
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-single-permit-page",
+      "title": "MOS: Zezwolenie jednolite (procedure, fees 440/340/100 zł, visit, appeal, change of permit)",
+      "kind": "page",
+      "url": "https://mos.cudzoziemcy.gov.pl/kategorie-informacji/mozliwosci-legalizacji/spoza-ue-kontynuacja-pobytu/zezwolenie-czasowy/praca/zezwolenie-jednolite/",
+      "must_contain": [
+        "podmiot powierzający pracę",
+        "Podmiot powierzający pracę",
+        "Krok 3. Złóż wniosek online"
+      ],
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-blue-card-page",
+      "title": "MOS: Niebieska Karta (2026 salary threshold, duties, unemployment protection)",
+      "kind": "page",
+      "url": "https://mos.cudzoziemcy.gov.pl/kategorie-informacji/mozliwosci-legalizacji/spoza-ue-kontynuacja-pobytu/zezwolenie-czasowy/praca/niebieska-karta/",
+      "must_contain": [
+        "podmiot powierzający pracę",
+        "Podmiot powierzający pracę",
+        "Krok 3. Złóż wniosek online"
+      ],
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-residence-card-page",
+      "title": "MOS: Karta pobytu (pickup, replacement, fees, loss)",
+      "kind": "page",
+      "url": "https://mos.cudzoziemcy.gov.pl/kategorie-informacji/dokumenty/dokumenty-op3/karta-pobytu/",
+      "must_contain": [
+        "nie ukończyli 16. roku życia",
+        "Informacja zamieszczona na portalu MOS nie stanowi źródła prawa",
+        "Zgłoszenia utraty lub uszkodzenia dokumentu dokonaj na formularzu w terminie 3 dni"
+      ],
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mos-common-mistakes-page",
+      "title": "MOS: Najczęściej popełniane błędy (application, visit, appeal)",
+      "kind": "page",
+      "url": "https://mos.cudzoziemcy.gov.pl/najczesciej-pope-niane-b-edy/",
+      "must_contain": [
+        "także powinien zostać ujęty",
+        "(art. 160 pkt 1, 3, 4 lub 6)",
+        "Brak jest możliwości złożenia w MOS wniosku"
+      ],
+      "used_by": [
+        "pl-residence-permit"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "act-800plus",
+      "title": "Ustawa z dnia 11 lutego 2016 r. o pomocy państwa w wychowywaniu dzieci (800+); consolidated text Dz.U. 2026 poz. 508",
+      "kind": "eli-act",
+      "eli": "DU/2016/195",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/508/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "act-aktywny-rodzic",
+      "title": "Ustawa z dnia 15 maja 2024 r. o wspieraniu rodziców w aktywności zawodowej oraz w wychowaniu dziecka - \"Aktywny rodzic\"; consolidated text Dz.U. 2026 poz. 532; amended from 2028-01-01 by Dz.U. 2026 poz. 1123",
+      "kind": "eli-act",
+      "eli": "DU/2024/858",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "act-family-benefits",
+      "title": "Ustawa z dnia 28 listopada 2003 r. o świadczeniach rodzinnych (becikowe, zasiłek rodzinny); consolidated text Dz.U. 2026 poz. 1240; amended from 2027-12-31 by Dz.U. 2026 poz. 1542 (art. 11, income definition only)",
+      "kind": "eli-act",
+      "eli": "DU/2003/2255",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1240/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "reg-family-benefit-amounts",
+      "title": "Rozporządzenie Rady Ministrów z dnia 13 sierpnia 2024 r. w sprawie wysokości dochodu rodziny ... wysokości świadczeń rodzinnych (from 2024-11-01)",
+      "kind": "eli-act",
+      "eli": "DU/2024/1238",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1238/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "reg-dobry-start",
+      "title": "Rozporządzenie Rady Ministrów z dnia 15 czerwca 2021 r. w sprawie szczegółowych warunków realizacji rządowego programu \"Dobry start\"; amended by Dz.U. 2026 poz. 866 (from 2026-07-01)",
+      "kind": "eli-act",
+      "eli": "DU/2021/1092",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2021/1092/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "act-foreigners-benefits-2025",
+      "title": "Ustawa z dnia 12 września 2025 r. o zmianie niektórych ustaw w celu weryfikacji prawa do świadczeń na rzecz rodziny dla cudzoziemców ... (800+ work and school conditions)",
+      "kind": "eli-act",
+      "eli": "DU/2025/1301",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1301/text.pdf",
+      "review_notes": "2026-12-07: read for pl-family-benefits; see sources/verification/pl-family-benefits.md",
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-800plus",
+      "title": "ZUS: Świadczenie wychowawcze 800 plus (forms SW-R/SW-O/SW-D, channels, payment dates)",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/swiadczenia-dla-rodzin/swiadczenie-wychowawcze-800-plus",
+      "must_contain": [
+        "Wszystkie wnioski (SW-R, SW-O, SW-D) możesz złożyć przez eZUS",
+        "Od decyzji możesz odwołać się do Prezesa ZUS w ciągu 14 dni od doręczenia decyzji"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-800plus-changes-2026",
+      "title": "ZUS: Zmiany w świadczeniu wychowawczym (program Rodzina 800+), 27.01.2026",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/swiadczenia-dla-rodzin/swiadczenie-wychowawcze-800-plus/zmiany-w-swiadczeniu-wychowawczym-program-rodzina-800-",
+      "must_contain": [
+        "ZUS będzie cyklicznie, co miesiąc badać",
+        "w miesiącu poprzedzającym miesiąc złożenia wniosku",
+        "ZUS będzie weryfikować, czy spełniają warunek aktywności zawodowej, od nowego okresu świadczeniowego, czyli od 1 czerwca 2026 r"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-aktywny-rodzic",
+      "title": "ZUS: Program Aktywny Rodzic",
+      "kind": "page",
+      "url": "https://www.zus.pl/aktywnyrodzic",
+      "must_contain": [
+        "Program Aktywny Rodzic"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "note": "only the page heading is watched; re-read on review",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-dobry-start",
+      "title": "ZUS: Program Dobry Start",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/swiadczenia-dla-rodzin/program-dobry-start",
+      "must_contain": [
+        "możesz raz w roku otrzymać 300 zł na wyprawkę szkolną",
+        "wnioski można składać o d 1 lipca do 30 listopada"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "gov-becikowe",
+      "title": "gov.pl: Uzyskaj becikowe (Emp@tia online application)",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/gov/uzyskaj-becikowe",
+      "must_contain": [
+        "profil zaufany lub podpis kwalifikowany",
+        "możesz odwołać się od tej decyzji do samorządowego kolegium odwoławczego. Masz na to 14 dni"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "gov-aktywny-rodzic",
+      "title": "gov.pl (MRPiPS): Aktywny rodzic",
+      "kind": "page",
+      "url": "https://www.gov.pl/web/rodzina/aktywny-rodzic",
+      "must_contain": [
+        "wysokość świadczenia wynosi do 1500 zł miesięcznie na dziecko"
+      ],
+      "used_by": [
+        "pl-family-benefits"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "sickness-benefits-act",
+      "title": "Ustawa z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa (t.j. Dz.U. 2026 poz. 854; post-text amendments: Dz.U. 2026 poz. 441 in force 2026-07-01, poz. 1123 in force 2028-01-01; parts of Dz.U. 2026 poz. 26 in force 2027-01-01)",
+      "kind": "eli-act",
+      "eli": "DU/1999/636",
+      "review_notes": "2026-12-07: read for pl-sick-leave; see sources/verification/pl-sick-leave.md",
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "labour-code",
+      "title": "Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy (t.j. Dz.U. 2026 poz. 1245), art. 92",
+      "kind": "eli-act",
+      "eli": "DU/1974/141",
+      "review_notes": "2026-12-07: read for pl-sick-leave; see sources/verification/pl-sick-leave.md",
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-sick-benefit-eligibility",
+      "title": "ZUS: Prawo do zasiłku chorobowego i okres przysługiwania – z ubezpieczenia chorobowego",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/z-ubezpieczenia-chorobowego/prawo-do-zasilku-i-okres-przyslugiwania",
+      "must_contain": [
+        "wypadkiem w drodze do pracy",
+        "sumując poszczególne okresy",
+        "przysługuje zasiłek chorobowy"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-sick-benefit-who",
+      "title": "ZUS: Komu przysługuje zasiłek chorobowy z ubezpieczenia chorobowego",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/z-ubezpieczenia-chorobowego/komu-przysluguje",
+      "must_contain": [
+        "przysługuje zasiłek chorobowy",
+        "dobrowolnym ubezpieczeniem chorobowym, czyli",
+        "prowadzisz pozarolniczą działalność gospodarczą"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-ezla-employee",
+      "title": "ZUS: Jesteś pracownikiem i ubiegasz się o zasiłek chorobowy (e-ZLA)",
+      "kind": "page",
+      "url": "https://www.zus.pl/elektroniczne-zwolnienia-lekarskie-e-zla-/e-zla-informacje-dla-ubezpieczonych/otrzymales-e-zla-jakie-dokumenty-powinienes-zlozyc-aby-otrzymac-zasilek-chorobowy/jestes-pracownikiem-i-ubiegasz-sie-o-zasilek-chorobowy",
+      "must_contain": [
+        "nie później niż w ciągu 7 dni",
+        "przysługuje zasiłek chorobowy",
+        "Z-3 – jeśli jesteś pracownikiem albo Z-3a –"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-ezla-self-employed",
+      "title": "ZUS: Jesteś przedsiębiorcą i ubiegasz się o zasiłek chorobowy (e-ZLA)",
+      "kind": "page",
+      "url": "https://www.zus.pl/elektroniczne-zwolnienia-lekarskie-e-zla-/e-zla-informacje-dla-ubezpieczonych/otrzymales-e-zla-jakie-dokumenty-powinienes-zlozyc-aby-otrzymac-zasilek-chorobowy/jestes-przedsiebiorca-i-ubiegasz-sie-o-zasilek-chorobowy",
+      "must_contain": [
+        "wypadkiem w drodze do pracy",
+        "przysługuje zasiłek chorobowy",
+        "Z-3b - zaświadczenie płatnika składek"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-ezla-after-insurance",
+      "title": "ZUS: Ubiegasz się o zasiłek chorobowy po ustaniu ubezpieczenia (e-ZLA)",
+      "kind": "page",
+      "url": "https://www.zus.pl/elektroniczne-zwolnienia-lekarskie-e-zla-/e-zla-informacje-dla-ubezpieczonych/ubiegasz-sie-o-zasilek-chorobowy-po-ustaniu-ubezpieczenia",
+      "must_contain": [
+        "wypadkiem w drodze do pracy",
+        "przysługuje zasiłek chorobowy",
+        "ZUS nie wypłaca zasiłku chorobowego z urzędu"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-ezla-overview",
+      "title": "ZUS: Elektroniczne zwolnienia lekarskie (e-ZLA) – pracujący",
+      "kind": "page",
+      "url": "https://www.zus.pl/pracujacy/elektroniczne-zwolnienia-lekarskie-e-zla-",
+      "must_contain": [
+        "w terminie 3 dni roboczych",
+        "przysługuje zasiłek chorobowy",
+        "decyzję o braku prawa do zasiłku"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-ezla-export",
+      "title": "ZUS: Eksport e-ZLA z eZUS",
+      "kind": "page",
+      "url": "https://www.zus.pl/ezla/eksport-e-zla-z-ezus",
+      "must_contain": [
+        "przysługuje zasiłek chorobowy",
+        "Wystawione, Archiwalne, Skorygowane, Anulowane, Wsteczne"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-sick-leave-control",
+      "title": "ZUS: Kontrola prawidłowości wykorzystywania zwolnień lekarskich wykonywana przez pracodawców",
+      "kind": "page",
+      "url": "https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/kontrola-prawidlowosci-wykorzystywania-zwolnien-lekarskich-wykonywana-przez-pracodawcow",
+      "must_contain": [
+        "powyżej 20 ubezpieczonych",
+        "informacji o stanie zdrowia",
+        "przysługuje zasiłek chorobowy"
+      ],
+      "used_by": [
+        "pl-sick-leave"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "entrepreneurs-act",
+      "title": "Ustawa z dnia 6 marca 2018 r. - Prawo przedsiębiorców (t.j. Dz.U. 2026 poz. 1484)",
+      "kind": "eli-act",
+      "eli": "DU/2018/646",
+      "review_notes": "2026-12-07: read for pl-start-business; see sources/verification/pl-start-business.md",
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "foreign-entrepreneurs-act",
+      "title": "Ustawa z dnia 6 marca 2018 r. o zasadach uczestnictwa przedsiębiorców zagranicznych i innych osób zagranicznych w obrocie gospodarczym na terytorium RP (t.j. Dz.U. 2026 poz. 1313)",
+      "kind": "eli-act",
+      "eli": "DU/2018/649",
+      "review_notes": "2026-12-07: read for pl-start-business; see sources/verification/pl-start-business.md",
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "lump-sum-tax-act",
+      "title": "Ustawa z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne (t.j. Dz.U. 2025 poz. 843; zm. Dz.U. 2026 poz. 779)",
+      "kind": "eli-act",
+      "eli": "DU/1998/930",
+      "review_notes": "2026-12-07: read for pl-start-business; see sources/verification/pl-start-business.md",
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "vat-act",
+      "title": "Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (t.j. Dz.U. 2026 poz. 1263; zm. Dz.U. 2026 poz. 1446)",
+      "kind": "eli-act",
+      "eli": "DU/2004/535",
+      "review_notes": "2026-12-07: read for pl-start-business; see sources/verification/pl-start-business.md",
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "biznes-ceidg-register",
+      "title": "Biznes.gov.pl - Zarejestruj działalność gospodarczą w CEIDG (updated 01.11.2026)",
+      "kind": "page",
+      "url": "https://www.biznes.gov.pl/pl/portal/ou736",
+      "must_contain": [
+        "datę rozpoczęcia działalności",
+        "informacje o ubezpieczeniu w ZUS",
+        "Zarejestruj działalność gospodarczą"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "biznes-pkd",
+      "title": "Biznes.gov.pl - Kody PKD / PKD 2025 (updated 04.12.2026)",
+      "kind": "page",
+      "url": "https://www.biznes.gov.pl/pl/portal/00119",
+      "must_contain": [
+        "Jeśli rejestrujesz nową firmę, wybierasz kody PKD 2025"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "biznes-address",
+      "title": "Biznes.gov.pl - Adres działalności gospodarczej",
+      "kind": "page",
+      "url": "https://www.biznes.gov.pl/pl/portal/00118",
+      "must_contain": [
+        "brak stałego miejsca wykonywania działalności gospodarczej"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "biznes-zus-registration",
+      "title": "Biznes.gov.pl - Zgłoś się do ubezpieczeń w ZUS",
+      "kind": "page",
+      "url": "https://www.biznes.gov.pl/pl/portal/00275",
+      "must_contain": [
+        "ZUS ZUA – jeśli zgłaszasz się do ubezpieczeń społecznych i zdrowotnego"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "zus-rates-2026",
+      "title": "ZUS - Wysokość składek na ubezpieczenia społeczne (2026 amounts, health contribution 2026)",
+      "kind": "page",
+      "url": "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne",
+      "must_contain": [
+        "Podstawa wymiaru 5 652 zł",
+        "przekroczyły kwotę 300 000 zł",
+        "nie przekroczyły kwoty 60 000 zł"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "ksef-portal",
+      "title": "Ministerstwo Finansów - Krajowy System e-Faktur (KSeF 2.0)",
+      "kind": "page",
+      "url": "https://ksef.podatki.gov.pl/",
+      "must_contain": [
+        "Krajowy System e-Faktur (KSeF)"
+      ],
+      "used_by": [
+        "pl-start-business"
+      ],
+      "note": "only the page heading is watched; re-read on review",
       "reviewed": "2026-12-07"
     }
   ]

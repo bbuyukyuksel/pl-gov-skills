@@ -340,7 +340,7 @@ def main(argv):
     elif argv[:1] and argv[0].startswith("-"):
         die(f"unknown option {argv[0]} (see --help)")
     else:
-        found = scan_tree(argv or git("ls-files").splitlines())
+        found = scan_tree(argv or git("ls-files", "--cached", "--others", "--exclude-standard").splitlines())  # untracked too
     if found:
         print("Possible personal data found. Remove it (and from history if it was committed). For a PUBLIC value,")
         print("add it to tools/scan_allowlist.txt with its official source URL, or mark that line with scan:ok.")

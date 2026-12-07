@@ -129,6 +129,10 @@ class ScannerGit(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertNotIn(SHOULD_HIT["PESEL"], r.stdout)
 
+    def test_untracked_file_is_scanned(self):
+        write(os.path.join(self.repo, "new.md"), "x " + SHOULD_HIT["PESEL"] + "\n")
+        self.assertEqual(run([], self.repo).returncode, 1)
+
     def test_allowlist_needs_source(self):
         os.makedirs(os.path.join(self.repo, "tools"))
         write(os.path.join(self.repo, "tools", "scan_allowlist.txt"), SHOULD_HIT["PESEL"] + "\n")
