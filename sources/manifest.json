@@ -1,0 +1,213 @@
+{
+  "about": "Official sources the skills were verified against, watched by tools/check_sources.py (weekly in CI). kind=file: a fixed document (sha256 + HTTP headers; local copies for comparison). kind=eli-act: the act's list of amending acts in the Sejm ELI API (reviewed list in sources/eli/). kind=listing: an official page listing forms; a new link = a new form variant or year. Polish official documents and forms are not subject to copyright (art. 4 pkt 2 ustawy o prawie autorskim); local copies are kept for comparison only - always use the current official version.",
+  "sources": [
+    {
+      "id": "pit38-brochure-2025",
+      "title": "MF Broszura informacyjna do zeznania PIT-38 za 2025 r.",
+      "url": "https://podatki.gov.pl/media/g5ebnm2e/broszura-do-pit-38-za-2025-r.pdf",
+      "sha256": "c6da0a805166fb4bc8c56556e2325841b4dc99e514892706f9a3b79560cf61a9",
+      "bytes": 970993,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-report-extra-income"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-38_broszura_2025.pdf",
+      "kind": "file",
+      "note": "",
+      "last_modified": "Tue, 09 Dec 2025 10:43:24 GMT",
+      "etag": "\"1dc68f8a4c97ef1\""
+    },
+    {
+      "id": "pit38-form-18",
+      "title": "Formularz PIT-38(18), published version (tax years 2024-2025)",
+      "url": "https://podatki-arch.mf.gov.pl/media/11109/pit-38_-18-16.pdf",
+      "sha256": "36d302394e5cd3fc8f5a6fe4dd6c433b1a9655adc474a137e20d224ed447f973",
+      "bytes": 282974,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-report-extra-income"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-38_18_formularz.pdf",
+      "note": "Published form linked from podatki.gov.pl/pit/formularze-do-druku-pit (redirects to podatki-arch.mf.gov.pl). Field numbers match the 2025 brochure.",
+      "kind": "file",
+      "last_modified": "Thu, 03 Dec 2026 16:37:26 GMT",
+      "etag": "\"1DD8344944BE700\""
+    },
+    {
+      "id": "pit36-brochure-2025",
+      "title": "MF Broszura informacyjna do zeznania PIT-36 za 2025 r.",
+      "url": "https://podatki.gov.pl/media/i11o5dtk/broszura-do-pit-36-za-2025-r.pdf",
+      "sha256": "a8e0ede428957d78a9c8b1d78290ac4fb5980a99f010769961001aa13accbc32",
+      "bytes": 844955,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-report-extra-income",
+        "pl-check-tax-office"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-36_broszura_2025.pdf",
+      "kind": "file",
+      "note": "",
+      "last_modified": "Wed, 31 Dec 2025 11:27:03 GMT",
+      "etag": "\"1dc7a4862e5391b\""
+    },
+    {
+      "id": "pit11-form-29",
+      "title": "Formularz PIT-11(29) z objaśnieniami, published version (in force since 1 July 2022)",
+      "url": "https://www.gov.pl/attachment/d27cff8e-3fb8-4e94-92ff-ea9c09397d36",
+      "sha256": "9bd660e181099569faca874ebfa2806ea18d8478e7f038a0a9555089a8c7c8ad",
+      "bytes": 676681,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-check-tax-office"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-11_29_formularz.pdf",
+      "note": "Published on the MF BIP page https://www.gov.pl/web/finanse/pit-11 (PIT-11_(29)11.pdf).",
+      "kind": "file",
+      "last_modified": "Thu, 30 Jun 2022 17:03:52 GMT",
+      "etag": null
+    },
+    {
+      "id": "pit38-brochure-2026",
+      "kind": "file",
+      "title": "MF Broszura informacyjna do zeznania PIT-38 za 2026 r.",
+      "url": "https://podatki-arch.mf.gov.pl/media/11108/broszura-do-pit-38-za-2026-r-do-publikacji.pdf",
+      "used_by": [
+        "pl-report-extra-income"
+      ],
+      "note": "Reviewed 2026-12-07 against the 2025 brochure: same rules and field numbers; adds fund-unit losses of 2024-2025 to the deductible losses.",
+      "sha256": "91ba80b19f10fca690a18556df3e0d4b73cae24f1cd57144e9d3422f30e1789d",
+      "bytes": 195009,
+      "last_modified": "Thu, 03 Dec 2026 16:35:28 GMT",
+      "etag": "\"1DD83444DF68800\"",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "pit-act",
+      "kind": "eli-act",
+      "title": "Ustawa o podatku dochodowym od osób fizycznych (amendments watched via ELI)",
+      "eli": "DU/1991/350",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf",
+      "used_by": [
+        "pl-check-tax-office",
+        "pl-report-extra-income"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 592 and every amending act listed in sources/eli/DU-1991-350.txt reviewed, incl. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542, 1556, 1585, 1586, 1609. None changes the rules in these skills for tax years 2025-2026. Recorded in pl-report-extra-income: from 2027 art. 30a ust. 1 pkt 3 covers 'other revenue' from savings (poz. 1585) and OKI income is outside the act (poz. 1098). Not used by the skills: employer childcare benefit 1000 zl/month (poz. 1123, from 2028).",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "mf-pit11-page",
+      "kind": "listing",
+      "title": "MF BIP page for PIT-11 (form variants)",
+      "url": "https://www.gov.pl/web/finanse/pit-11",
+      "pattern": "/attachment/[0-9a-f-]{36}",
+      "used_by": [
+        "pl-check-tax-office"
+      ],
+      "known_links": [
+        "/attachment/72ab0d48-b392-4838-9332-449bc386b16a",
+        "/attachment/d27cff8e-3fb8-4e94-92ff-ea9c09397d36"
+      ]
+    },
+    {
+      "id": "podatki-pit-forms",
+      "kind": "listing",
+      "title": "podatki.gov.pl: Formularze do druku PIT (forms and brochures)",
+      "url": "https://podatki-arch.mf.gov.pl/formularze-do-druku-pit/",
+      "pattern": "/media/\\d+/[^\"]*(?:pit-?3[678]|pit-?11)[^\"]*\\.pdf",
+      "used_by": [
+        "pl-check-tax-office",
+        "pl-report-extra-income"
+      ],
+      "known_links": [
+        "/media/10281/broszura-do-pit-38-za-2024-r.pdf",
+        "/media/10510/broszura-do-pit-36-za-2024-r.pdf",
+        "/media/10511/broszura-do-pit-36l-za-2024-r.pdf",
+        "/media/10512/broszura-do-pit-36ls-za-2024-r.pdf",
+        "/media/10513/broszura-do-pit-36s-za-2024-r.pdf",
+        "/media/10539/broszura-pit-37-za-2024-r.pdf",
+        "/media/11079/broszura-do-pit-38-za-2025-r.pdf",
+        "/media/11108/broszura-do-pit-38-za-2026-r-do-publikacji.pdf",
+        "/media/11109/pit-38_-18-16.pdf",
+        "/media/3256/broszura-informacyjna-pit-38-za-2018-r.pdf",
+        "/media/3257/broszura-informacyjna-pit-36-za-2018.pdf",
+        "/media/3258/broszura-informacyjna-pit-36l-za-2018.pdf",
+        "/media/3259/broszura-informacyjna-pit-37-za-2018-r.pdf",
+        "/media/3673/pit-11-23-2015-2016.pdf",
+        "/media/3703/form-pit-36-22-2015-2016.pdf",
+        "/media/3704/form-pit-36-23-2016.pdf",
+        "/media/3707/pit-36-25-od-15-grudnia-2017.pdf",
+        "/media/3708/pit-36-24.pdf",
+        "/media/3709/pit-36_23-07.pdf",
+        "/media/3712/form-pit-36l-11-2015-2016.pdf",
+        "/media/3713/form-pit-36l-12-2016.pdf",
+        "/media/3715/pit36l-14-od-15-grudnia-2017.pdf",
+        "/media/3716/pit-36l-13.pdf",
+        "/media/3717/pit-36l_12-07.pdf",
+        "/media/3718/form-pit-37-22-2015-2016.pdf",
+        "/media/3719/form-pit-37-23-2016.pdf",
+        "/media/3722/pit37-24-od-15-grudnia-2017.pdf",
+        "/media/3723/pit-37_23-10.pdf",
+        "/media/3725/form-pit-38-11-2015-2016.pdf",
+        "/media/3728/pit38-12-od-15-grudnia-2017.pdf",
+        "/media/3788/pit-36-26-22.pdf",
+        "/media/3789/pit36l-15-16.pdf",
+        "/media/3790/pit37_25-23.pdf",
+        "/media/3791/pit-38_13-05.pdf",
+        "/media/4589/pit-11-24-15.pdf",
+        "/media/5628/pit-11-25_2019.pdf",
+        "/media/5667/pit-36-27-12.pdf",
+        "/media/5668/pit37_26-10.pdf",
+        "/media/5669/pit-38_14-09.pdf",
+        "/media/5671/pit36l-16-12.pdf",
+        "/media/5679/pit-36s-27-09.pdf",
+        "/media/5680/pit36ls-16-08.pdf",
+        "/media/5796/broszura-pit-38-za-2019.pdf",
+        "/media/5838/broszura-pit37.pdf",
+        "/media/5841/broszura-pit-36l.pdf",
+        "/media/5843/broszura-pit-36ls.pdf",
+        "/media/5844/broszura-pit-36-za-2019.pdf",
+        "/media/5846/broszura-pit-36s.pdf",
+        "/media/6408/pit-11-26-15.pdf",
+        "/media/6596/pit-36-28-20.pdf",
+        "/media/6597/pit36l-17-18.pdf",
+        "/media/6598/pit36ls-17-16.pdf",
+        "/media/6599/pit-36s-28-14.pdf",
+        "/media/6600/pit37_27-07.pdf",
+        "/media/6608/pit-11-27-11.pdf",
+        "/media/6609/broszura-pit-38-do-druku.pdf",
+        "/media/6627/broszura-pit-36-wersja-pdf.pdf",
+        "/media/6634/broszura-pit-37-za-2020-przekazana-do-wydruku.pdf",
+        "/media/6715/broszura-pit-36l.pdf",
+        "/media/6716/broszura-pit-36s.pdf",
+        "/media/6717/broszura-pit-36-ls.pdf",
+        "/media/7502/pit-38_15-08.pdf",
+        "/media/7503/pit-36-29-09.pdf",
+        "/media/7504/pit36l-18-07.pdf",
+        "/media/7505/pit36ls-18-06.pdf",
+        "/media/7506/pit-36s-29-04.pdf",
+        "/media/7709/broszura-do-pit-36l-za-2021r.pdf",
+        "/media/7710/broszura-pit-36-za-2021r.pdf",
+        "/media/7711/broszura-pit-37-za-2021r.pdf",
+        "/media/7712/broszura-pit-38-za-2021r.pdf",
+        "/media/7807/broszura-pit-36s-za-2021r.pdf",
+        "/media/7808/broszura-do-pit-36ls-za-2021.pdf",
+        "/media/8748/broszura-informacyjna-pit-36-za-2016.pdf",
+        "/media/8749/broszura-informacyjna-pit-36l.pdf",
+        "/media/8750/broszura-informacyjna-pit-36-za-2017.pdf",
+        "/media/8751/broszura-infarmacyjna-pit-36l-za-2017-r-do-druku-pdf.pdf",
+        "/media/8977/broszura-pit-37-za-2022.pdf",
+        "/media/9005/broszura-do-pit-36l-za-2022.pdf",
+        "/media/9006/broszura-do-pit-36ls-za-2022.pdf",
+        "/media/9007/broszura-do-pit-36s-za-2022.pdf",
+        "/media/9008/broszura-do-pit-38-za-2022.pdf",
+        "/media/9203/broszura-do-pit-36-za-2022-2.pdf",
+        "/media/9690/broszura-do-pit-38-za-2023-r.pdf",
+        "/media/9716/broszura-do-pit-36-za-2023r.pdf",
+        "/media/9717/broszura-do-pit-36l-za-2023-r.pdf",
+        "/media/9718/broszura-do-pit-36ls-za-2023-r.pdf",
+        "/media/9719/broszura-do-pit-36s-za-2023r.pdf",
+        "/media/9729/broszura-pit-37-za-2023-r.pdf"
+      ]
+    }
+  ]
+}

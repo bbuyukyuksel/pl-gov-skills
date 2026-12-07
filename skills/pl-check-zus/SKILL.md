@@ -1,9 +1,16 @@
 ---
 name: pl-check-zus
 description: Check a person's Polish ZUS / NFZ situation through eZUS (PUE ZUS) and produce a clear summary - contribution history and bases per month, gaps, employer registrations/deregistrations (ZUA/ZWUA), current insurance titles, health insurance status (eWUŚ / IKP), family members reported, sick-pay and unemployment-benefit eligibility (365 days in 18 months). Use on "check my ZUS", "am I insured", "did my employer pay contributions", "ZUS summary".
+metadata:
+  version: "1.0.0"
+  last-verified: "2026-12-05"
+  review-after: "2027-06-05"
 ---
 
 # ZUS / NFZ check and summary
+
+> **Verified 2026-12-05** · review after 2027-06-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first.
 

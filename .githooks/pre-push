@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Scan every commit that is about to leave this machine, one by one (lines, file names, binaries,
+# messages, author e-mails). Works for new branches, force pushes and tags; fails closed on git errors.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+remote="$1"
+z=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$z" ] && continue          # deleting a ref sends nothing
+  python3 tools/scan_personal_data.py --new-commits "$lsha" "$remote"
+done

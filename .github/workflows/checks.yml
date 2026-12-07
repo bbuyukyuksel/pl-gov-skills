@@ -1,0 +1,58 @@
+name: privacy-and-validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"              # the scanner masks found values in this public log
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use the scanner and allowlist from the base branch (a PR cannot weaken its own check)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/base"
+          git show "${{ github.event.pull_request.base.sha }}:tools/scan_personal_data.py" > "$RUNNER_TEMP/base/scan.py" \
+            || cp tools/scan_personal_data.py "$RUNNER_TEMP/base/scan.py"
+          git show "${{ github.event.pull_request.base.sha }}:tools/scan_allowlist.txt" > "$RUNNER_TEMP/base/allow.txt" \
+            || : > "$RUNNER_TEMP/base/allow.txt"
+          echo "SCAN=$RUNNER_TEMP/base/scan.py" >> "$GITHUB_ENV"
+          echo "PL_GOV_ALLOWLIST=$RUNNER_TEMP/base/allow.txt" >> "$GITHUB_ENV"
+          echo "PL_GOV_ROOT=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+      - name: Personal-data scan, whole tree
+        run: python3 "${SCAN:-tools/scan_personal_data.py}"
+      - name: Personal-data scan, every new commit (lines, file names, binaries, messages, e-mails)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 "$SCAN" --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ] \
+               || ! git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            python3 tools/scan_personal_data.py --range "${{ github.sha }}"     # first push or force push: all history
+          else
+            python3 tools/scan_personal_data.py --range "${{ github.event.before }}..${{ github.sha }}"
+          fi
+      - name: Personal-data scan, PR title and body
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | python3 "$SCAN" --text-stdin
+      - name: Scanner tests
+        run: python3 -m unittest discover -s tools/tests
+      - name: Validate skills, versions and pinned sources
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/validate_skills.py --base "${{ github.event.pull_request.base.sha }}"
+          else
+            python3 tools/validate_skills.py
+          fi

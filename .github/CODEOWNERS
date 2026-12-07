@@ -1,0 +1,6 @@
+# Changes to the privacy and release machinery need the maintainer's review.
+/tools/        @bbuyukyuksel
+/.github/      @bbuyukyuksel
+/.githooks/    @bbuyukyuksel
+/sources/      @bbuyukyuksel
+/install.sh    @bbuyukyuksel

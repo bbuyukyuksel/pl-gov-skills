@@ -1,6 +1,6 @@
 {
   "name": "pl-gov",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Skills for foreigners dealing with Polish administration (e-Doręczenia, job loss/new job, meldunek, ZUS, PPK, tax office, PIT-38).",
   "contextFileName": "AGENTS.md"
 }

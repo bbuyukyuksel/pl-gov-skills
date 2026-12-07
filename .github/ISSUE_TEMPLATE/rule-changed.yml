@@ -1,0 +1,23 @@
+name: A rule, deadline, amount or form changed
+description: Something in a skill is outdated or wrong
+labels: [rule-change]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never post personal data here** (names, PESEL, case numbers, addresses, screenshots of your own documents). Describe the rule, not your case."
+  - type: input
+    id: skill
+    attributes: {label: "Skill", placeholder: "pl-check-tax-office"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What is outdated and what is correct now?"}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: "Official source URL (gov.pl, ISAP/ELI, zus.pl, podatki.gov.pl ...)"}
+    validations: {required: true}
+  - type: input
+    id: date
+    attributes: {label: "Date you checked it", placeholder: "YYYY-MM-DD"}
+    validations: {required: true}

@@ -1,9 +1,18 @@
 ---
 name: pl-report-extra-income
-description: Help a Polish tax resident (incl. foreigners) report income outside their PIT-11 - capital gains from foreign or app brokers without PIT-8C (Revolut, Trading 212, Interactive Brokers, eToro, XTB abroad...), ETFs, CFD/forex, crypto, foreign dividends and foreign interest (e.g. savings accounts at non-Polish banks) - in PIT-38 (sections C/D, E/F, G), with NBP conversion (art. 11a), FIFO, foreign tax credit, loss and crypto-cost carry-forward, and PIT/ZG only where it applies. Works from the official MF brochure and the PIT act like a careful Polish tax adviser, builds a reproducible calculation, and leaves filing to the user. Use on "PIT-38", "Revolut tax", "do I have to declare my stocks / ETF / crypto / savings interest", "podatek Belki", "foreign dividends", "W-8BEN", "extra income tax Poland".
+description: Help a Polish tax resident (incl. foreigners) report income outside their PIT-11 - capital gains from foreign or app brokers without PIT-8C (Revolut, Trading 212, Interactive Brokers, eToro...), ETFs, CFD/forex, crypto, foreign dividends and foreign interest (e.g. savings accounts at non-Polish banks) - in PIT-38 (sections C/D, E/F, G), with NBP conversion (art. 11a), FIFO, foreign tax credit, loss and crypto-cost carry-forward, and PIT/ZG only where it applies. Works from the official MF brochure and the PIT act like a careful Polish tax adviser, builds a reproducible calculation, and leaves filing to the user. Use on "PIT-38", "Revolut tax", "do I have to declare my stocks / ETF / crypto / savings interest", "podatek Belki", "foreign dividends", "W-8BEN", "extra income tax Poland".
+metadata:
+  version: "1.1.0"
+  last-verified: "2026-12-07"
+  valid-for-tax-year: "2025"
+  review-after: "2027-02-15"
+  sources: "pit38-brochure-2025,pit38-form-18,pit36-brochure-2025,pit-act,pit38-brochure-2026,podatki-pit-forms"
 ---
 
 # Extra income: PIT-38 and friends
+
+> **Verified 2026-12-07** · review after 2027-02-15 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` and `pl-check-tax-office` first. This skill is the calculation and reporting part for income **not** covered by an employer's PIT-11.
 
@@ -19,7 +28,11 @@ Read `pl-gov-basics` and `pl-check-tax-office` first. This skill is the calculat
 | **The relevant double-tax treaty** (podatki.gov.pl → "Umowy o unikaniu podwójnego opodatkowania") | withholding rates on dividends/interest |
 | NBP table A average rates: `api.nbp.pl` | FX conversion (see `scripts/nbp_rate.py`) |
 
-The rules below were checked against the **2025 brochure** and the **consolidated PIT act Dz.U. 2026 poz. 592**. Re-check them for the year you are filing.
+The rules below were checked on 2026-12-07 against the **2025 brochure**, the **published PIT-38(18) form** and the **consolidated PIT act Dz.U. 2026 poz. 592 with its amendments up to poz. 1609** (watched via ELI, manifest id `pit-act`). The MF brochure **for 2026** (`broszura-do-pit-38-za-2026-r`) has the same rules and field numbers, and also lets **losses from fund units of 2024–2025** be deducted. Re-check everything for the year you are filing.
+
+**Coming for tax year 2027** (in force 1 January 2027; returns filed in 2028), don't apply to 2025 or 2026:
+- art. 30a ust. 1 pkt 3 (Dz.U. 2026 poz. 1585): the 19% flat tax covers "interest **or other revenue**" from money kept in bank accounts or other forms of saving or investing, including statutory valorisation. Savings products paying something other than "interest" are then explicitly in scope.
+- **OKI** (osobiste konta inwestycyjne, Dz.U. 2026 poz. 1098): revenue from assets held in an OKI is outside the PIT act. Don't report it in PIT-38.
 
 ## 1. Intake (ask, don't assume)
 
@@ -35,12 +48,12 @@ The rules below were checked against the **2025 brochure** and the **consolidate
 |---|---|---|
 | Sale of shares, ETFs, bonds and fund units; derivatives incl. **CFD/forex**; options (art. 30b ust. 1) | **PIT-38 section C** (row 1 = PIT-8C data; **row 2 = foreign or no-PIT-8C income**), tax in **section D** | 19% of the income. Revenue and costs from all brokers are added together, so a loss at one broker offsets gains at another in the same year |
 | **Crypto (waluty wirtualne)** sold for fiat, goods, services or rights (art. 30b ust. 1a) | **PIT-38 section E**, tax in **F** | 19%. Kept **separate** from section C (no netting between them) |
-| **Foreign interest** (bank or savings accounts, "Savings Vaults", money-market style accounts), **foreign dividends**, bond coupons, fund distributions, where **no Polish payer** withheld tax (art. 30a ust. 1 pkt 1–5) | **PIT-38 section G**: the 19% flat tax on the gross amount (2025: poz. 47), minus foreign tax (art. 30a ust. 9; 2025: poz. 48) = difference (2025: poz. 49) | 19% of the **gross** amount, with no costs deductible. The law (art. 30a ust. 11) lets these be shown in the PIT-36/37 return **or** PIT-38. Show them **once**; PIT-38 section G is the usual place |
+| **Foreign interest** (bank or savings accounts, "Savings Vaults", money-market style accounts), **foreign dividends**, bond coupons, fund distributions, where **no Polish payer** withheld tax (art. 30a ust. 1 pkt 1–5) | **PIT-38 section G**: the 19% flat tax on the gross amount (2025: poz. 47), minus foreign tax (art. 30a ust. 9; 2025: poz. 48) = difference (2025: poz. 49) | 19% of the **gross** amount, with no costs deductible. The law (art. 30a ust. 11) lets these be shown in the art. 45 ust. 1 return **or** PIT-38. In practice that means PIT-36, whose 2025 brochure has fields for it; **don't assume PIT-37 has them, check that year's form**. Show them **once**; PIT-38 section G is the usual place |
 | Polish bank interest, Polish dividends with tax already withheld by a Polish płatnik | nothing to declare (final tax) | check the statement shows the 19% deduction |
 | Polish dividends where the Polish payer withheld per art. 30a ust. 2a (omnibus accounts) | PIT-38 informational position (2025: poz. 65) | read the brochure |
 | Foreign **employment, business or rental** income, Polish civil contracts | **not this skill**: PIT-36/37 (+ PIT/ZG, exemption or credit method per treaty), PIT-28 for private rent | use `pl-check-tax-office` and the PIT-36 brochure; flag for an adviser |
 
-**PIT/ZG is attached to PIT-38 only** for foreign capital gains or crypto income (art. 30b ust. 5a–5b, 5e–5f) **where tax was actually paid abroad** and is credited, one PIT/ZG per country (2025 brochure, part L). **No PIT/ZG for section G** (dividends or interest). Foreign gains with no foreign tax need no PIT/ZG.
+**PIT/ZG is attached to PIT-38 only** for foreign capital gains or crypto income (art. 30b ust. 5a–5b, 5e–5f) **where tax was actually paid abroad** and is credited, one PIT/ZG per country (2025 brochure, part L). **No PIT/ZG for section G** (dividends or interest). Whether to attach PIT/ZG for foreign-source gains with **zero** foreign tax is a judgement call: the brochure ties PIT/ZG to the credit method, but many advisers attach it with 0 for each country. It is harmless either way; tell the user and let them choose.
 
 **Filing obligation (art. 45 ust. 1a), deadline 15 February to 30 April:**
 - **Any** sale or redemption in section C, **even at a loss**, means filing PIT-38. A loss is needed later to deduct it.
@@ -129,4 +142,4 @@ The rules below were checked against the **2025 brochure** and the **consolidate
 - Open questions marked **(verify)**, with the exact question to ask KIS or an adviser.
 - A case-log entry with the date, sources read (brochure version, act consolidated text) and decisions.
 
-**Hard rules:** no filing, payment or bank-account change by the agent. No guessing a field number from memory. No mixing section C and crypto. No double-reporting section G income in both PIT-37/36 and PIT-38.
+**Hard rules:** no filing, payment or bank-account change by the agent. No guessing a field number from memory. No mixing section C and crypto. No double-reporting section G income in both PIT-36 and PIT-38.

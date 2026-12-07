@@ -1,9 +1,18 @@
 ---
 name: pl-check-tax-office
-description: Check a foreigner's Polish tax situation in e-Urząd Skarbowy (podatki.gov.pl) - which urząd skarbowy is competent, tax residency, PIT-11 forms from employers, Twój e-PIT / PIT-37 status and deadlines, refunds or arrears, messages/decisions in the e-US inbox, and data to update after a move or job change. Use on "tax office", "urząd skarbowy", "PIT", "e-Urząd Skarbowy", "do I owe tax", "my tax refund".
+description: Check a foreigner's Polish tax situation in e-Urząd Skarbowy (podatki.gov.pl) - which urząd skarbowy is competent, tax residency, PIT-11 forms from employers and a field-by-field PIT-11 error check, Twój e-PIT / PIT-37 status and deadlines, refunds or arrears, messages/decisions in the e-US inbox, and data to update after a move or job change. Use on "check my PIT-11", "is my PIT-11 correct", "tax office", "urząd skarbowy", "PIT", "e-Urząd Skarbowy", "do I owe tax", "my tax refund".
+metadata:
+  version: "1.2.0"
+  last-verified: "2026-12-07"
+  valid-for-tax-year: "2025"
+  review-after: "2027-02-15"
+  sources: "pit11-form-29,pit36-brochure-2025,pit-act,mf-pit11-page,podatki-pit-forms"
 ---
 
 # Tax office (urząd skarbowy) check
+
+> **Verified 2026-12-07** · review after 2027-02-15 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first.
 
@@ -17,14 +26,14 @@ These rules change yearly. Verify each deadline and amount on podatki.gov.pl for
 ## What to check (read-only unless the user asks to file)
 
 1. **Competent office (właściwy urząd skarbowy):**
-   - For PIT it is the office for the place of **residence** on the last day of the tax year (big cities have several; the address decides).
+   - For the annual return it is the office for the place of **residence on the day the return is filed** (art. 45 ust. 1b PIT act; if the user has already left Poland, the last Polish residence). Big cities have several offices; the address decides.
    - Compare it with what the user stated elsewhere, e.g. in the labour-office registration.
    - Find the office's official address and e-Doręczenia address on its own site, kas.gov.pl.
 2. **Personal data in e-US:** address of residence, bank account for refunds (**the user updates this themselves**), contact e-mail.
    - After a move, the data must be updated (ZAP-3 / via e-US).
 3. **Tax residency:** if the user lived in Poland more than 183 days in the year or has their centre of vital interests in Poland, they are a Polish tax resident and taxed on worldwide income.
    - If they also have income or residency elsewhere, flag a double-taxation treaty question. Recommend KIS 22 330 03 30 or an adviser; don't decide it.
-4. **Documents from payers:**
+4. **Documents from payers** (review each PIT-11 field by field with [PIT-11.md](PIT-11.md)):
    - PIT-11 from each employer (due by the end of February). Also check the labour office (PIT-11 for benefits) and ZUS (PIT-40A).
    - Download them to `documents/1_source_documents/07_tax/<year>/`.
 5. **Twój e-PIT (PIT-37 etc.):**

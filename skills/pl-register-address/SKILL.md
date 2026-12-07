@@ -1,9 +1,16 @@
 ---
 name: pl-register-address
 description: Help a foreigner in Poland check and register their address (zameldowanie na pobyt czasowy/stały, wymeldowanie) - check the current meldunek in the PESEL register, check the lease documents are sufficient, merge them into one PDF, pick online vs in-office route (online e-service is only for PL/EU/EFTA citizens), download and pre-fill the official form, find the right city office and appointment. Use on "meldunek", "zameldowanie", "register my address", "do I have meldunek".
+metadata:
+  version: "1.0.0"
+  last-verified: "2026-12-05"
+  review-after: "2027-03-05"
 ---
 
 # Address registration (meldunek) for foreigners
+
+> **Verified 2026-12-05** · review after 2027-03-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+
 
 Read `pl-gov-basics` first.
 

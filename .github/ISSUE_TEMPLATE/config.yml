@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a leak of personal data (privately)
+    url: https://github.com/bbuyukyuksel/pl-gov-skills/security/advisories/new
+    about: If you found personal data in this repo, report it privately, not in a public issue.

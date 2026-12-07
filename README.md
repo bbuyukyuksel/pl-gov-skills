@@ -41,7 +41,7 @@ The skills were written from hands-on use of the real portals, so they include t
 | [`pl-check-zus`](skills/pl-check-zus/SKILL.md) | *"check my ZUS"*, *"am I insured?"* | Contribution history, insurance titles, employer deregistration (ZWUA), NFZ status, the **365 days / 18 months** benefit test, a written summary |
 | [`pl-check-ppk`](skills/pl-check-ppk/SKILL.md) | *"where is my PPK?"*, *"PPK at my new job"*, *"PPK if I leave Poland"* | All PPK accounts on MojePPK via login.gov.pl (**no need to ask HR**). Also: getting into the institution's portal, PPK at a new job (opt-out, re-enrolment, transfer), tax and ZUS effects, and options when leaving Poland |
 | [`pl-report-extra-income`](skills/pl-report-extra-income/SKILL.md) | *"do I declare my stocks / crypto / savings interest?"*, *"PIT-38"* | Income outside the PIT-11: PIT-38 for foreign or app brokers without PIT-8C, CFD, crypto, foreign dividends and interest. Applies the **NBP rate from the day before** (helper script), FIFO, foreign tax credit and loss / crypto-cost carry-forward, and attaches **PIT/ZG only where it applies**. Built from the MF brochure and the PIT act |
-| [`pl-check-tax-office`](skills/pl-check-tax-office/SKILL.md) | *"which urząd skarbowy?"*, *"my PIT"* | Competent tax office, PIT-11s, Twój e-PIT, balance and arrears, e-US inbox |
+| [`pl-check-tax-office`](skills/pl-check-tax-office/SKILL.md) | *"which urząd skarbowy?"*, *"is my PIT-11 correct?"* | Competent tax office, **field-by-field PIT-11 review** (against payslips and eZUS), Twój e-PIT, balance and arrears, e-US inbox |
 
 ## Install
 
@@ -195,6 +195,17 @@ For the browser steps the agent needs browser control, e.g. [Claude in Chrome](h
   - KIS **22 330 03 30** (tax),
   - your voivode's infoline.
 
+## Freshness, versions & updates
+
+- Every skill is **signed with a date**: a `Verified <date> · review after <date>` line under its title, mirrored in its front matter (`metadata.last-verified`, `review-after`, `version`, and `valid-for-tax-year` for tax skills). `python3 tools/validate_skills.py` lists them and keeps the two in sync.
+- The agent **mentions that date once** per case, re-verifies on the official source whatever it is about to rely on for a submission or payment (everything, if the skill is past its review date or the tax year differs), and **asks you only if something changed**. Drafts carry a "Rules as of <date>" footer.
+- **Official sources are watched**, not just stored ([`sources/manifest.json`](sources/manifest.json)): fixed documents by hash and HTTP headers (local copies of the current tax forms in `sources/forms/`), the PIT act by its list of amending acts in the Sejm ELI API, and the MF form pages by their links, so a new form variant or tax year shows up. A weekly GitHub Action opens or updates an issue.
+- **Releases** are tagged (`vX.Y.Z`) with zips and SHA-256 checksums; see [CHANGELOG.md](CHANGELOG.md). Updating: `git pull` (symlink installs follow), `/plugin update` in Claude Code, or download the release zips.
+
+## Privacy
+
+This is a public repo about very personal paperwork, so it is guarded in layers: a personal-data scanner (`tools/scan_personal_data.py`: checksummed PESEL/NIP/IBAN/card numbers, e-mails, phones, document numbers, addresses, dates of birth, unpinned scans or screenshots, plus your own git-ignored deny-list), git hooks for commits, messages and pushes (`./install.sh --dev`), and CI on every PR using the base branch's scanner. See [SECURITY.md](SECURITY.md) if something slips through.
+
 ## Repository layout
 
 ```text
@@ -202,7 +213,11 @@ skills/<name>/SKILL.md          the skills (open Agent Skills format: YAML front
 .claude-plugin/plugin.json      Claude Code plugin manifest  (+ marketplace.json)
 gemini-extension.json           Gemini CLI extension manifest
 AGENTS.md                       skill index for agents without native skills
-install.sh                      cross-tool installer (link/copy, enable/disable)
+install.sh                      cross-tool installer (link/copy, enable/disable, --dev hooks)
+tools/                          personal-data scanner (+ tests), skill validator, official-source watcher
+sources/                        watched official sources: manifest, reviewed ELI amendments, local copies of current forms
+tests/golden/                   synthetic cases with expected findings (regression checks for the skills)
+.githooks/ .github/             privacy hooks; CI, weekly source watch, release; PR and issue templates
 ```
 
 ## Contributing
@@ -211,9 +226,9 @@ Issues and PRs are very welcome, especially:
 - other voivodeships and cities (offices, booking systems, e-Doręczenia addresses),
 - other residence titles (single permit, student, family reunification, CUKR),
 - portal changes ("this screen looks different now"),
-- translations of the user-facing summaries.
+- rule changes, with the official source and the date you checked.
 
-Please **cite an official source** for every rule, deadline or address. Keep examples free of real personal data.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: official sources only, **no personal data** (the scanner, hooks and CI block it), and bump the skill's version and `last-verified` date. Developers can let their agent prepare the PR (see `pl-gov-basics` §7); it shows you the diff and waits for your OK.
 
 ## License
 

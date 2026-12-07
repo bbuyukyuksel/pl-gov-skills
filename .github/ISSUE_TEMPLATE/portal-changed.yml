@@ -1,0 +1,22 @@
+name: A portal looks or works differently
+description: A screen, button, menu or upload limit changed
+labels: [portal-change]
+body:
+  - type: markdown
+    attributes:
+      value: "**No screenshots that show personal data.** Crop or describe instead."
+  - type: input
+    id: portal
+    attributes: {label: "Portal and page", placeholder: "eZUS → Informacje o podstawach i składkach"}
+    validations: {required: true}
+  - type: input
+    id: skill
+    attributes: {label: "Skill that describes it"}
+  - type: textarea
+    id: change
+    attributes: {label: "What is different now?"}
+    validations: {required: true}
+  - type: input
+    id: date
+    attributes: {label: "Date seen", placeholder: "YYYY-MM-DD"}
+    validations: {required: true}
