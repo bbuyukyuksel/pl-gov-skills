@@ -2,14 +2,15 @@
 name: pl-register-address
 description: Help a foreigner in Poland check and register their address (zameldowanie na pobyt czasowy/stały, wymeldowanie) - check the current meldunek in the PESEL register, check the lease documents are sufficient, merge them into one PDF, pick online vs in-office route (online e-service is only for PL/EU/EFTA citizens), download and pre-fill the official form, find the right city office and appointment. Use on "meldunek", "zameldowanie", "register my address", "do I have meldunek".
 metadata:
-  version: "1.0.0"
-  last-verified: "2026-12-05"
-  review-after: "2027-03-05"
+  version: "1.1.0"
+  last-verified: "2026-12-07"
+  sources: "population-register-act"
+  review-after: "2027-06-07"
 ---
 
 # Address registration (meldunek) for foreigners
 
-> **Verified 2026-12-05** · review after 2027-03-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+> **Verified 2026-12-07** · review after 2027-06-07 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
 
 
 Read `pl-gov-basics` first.
@@ -22,8 +23,11 @@ Read `pl-gov-basics` first.
    - marital status as registered.
    
    mObywatel is often not available to non-EU card holders; the gov.pl web service works.
-2. Explain the duty:
-   - Residing more than 30 days at an address requires registration.
+2. Explain the duty (ustawa o ewidencji ludności, consolidated text Dz.U. 2026 poz. 384, manifest id `population-register-act`):
+   - **Non-EU/EFTA foreigners:** register **no later than the 4th day** after arriving at the address (art. 41 ust. 3). Foreigners staying in Poland **30 days or less** are exempt (art. 42 ust. 2).
+   - **EU/EFTA/Swiss citizens and their family members:** by the **30th day** (art. 41 ust. 1–2). Polish citizens: also the 30th day (art. 27).
+   - A non-EU foreigner may not declare a temporary stay longer than their legal stay (art. 41 ust. 4).
+   - A late registration is an offence (wykroczenie), but registering late is still better than not at all: register as soon as possible.
    - The temporary registration lasts until the date declared (max. the lease end, or the permit end).
    - It is also used by other offices: labour office, tax office, voivode.
 
@@ -56,8 +60,9 @@ Then:
 
 - **Online** (gov.pl "Zamelduj się na pobyt stały lub czasowy dłuższy niż 3 miesiące"):
   - Requires Profil Zaufany **and an e-Doręczenia box** (since 1.01.2026).
-  - **The e-service is only for citizens of Poland, the EU and EFTA.** The form blocks other foreigners at step 1: "Usługa elektroniczna jest przeznaczona dla obywateli Polski, państw Unii Europejskiej i EFTA."
-  - So non-EU users go to the office. Do not waste their login: ask for citizenship first.
+  - **The e-service has been only for citizens of Poland, the EU and EFTA.** The form blocked other foreigners at step 1: "Usługa elektroniczna jest przeznaczona dla obywateli Polski, państw Unii Europejskiej i EFTA."
+  - Since 1 January 2026 the act requires **personal attendance** only from non-EU foreigners **without a PESEL** (art. 40 ust. 3). The e-service may follow: check step 1 of the form again before sending a non-EU user with a PESEL to the office, and record what it says.
+  - Otherwise non-EU users go to the office. Do not waste their login: ask for citizenship first.
 - **In the office** (urząd gminy / miasta of the place of residence):
   - **Documents:**
     - the form "zgłoszenie pobytu czasowego" (or "stałego"),
