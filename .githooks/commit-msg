@@ -3,3 +3,4 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 python3 tools/scan_personal_data.py --message "$1"
+python3 tools/check_commit_trailers.py --message "$1"

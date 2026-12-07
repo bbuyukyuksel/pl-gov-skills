@@ -15,12 +15,13 @@
 ![Cursor](https://img.shields.io/badge/Cursor-skills-000000)
 ![Antigravity](https://img.shields.io/badge/Antigravity-skills-34A853)
 ![ChatGPT](https://img.shields.io/badge/ChatGPT-skill%20upload-10A37F)
+![Gemini](https://img.shields.io/badge/Gemini-Gem-8E75B2)
 
 </div>
 
 ---
 
-<!-- translation-of: 0.5.0 -->
+<!-- translation-of: 0.6.0 -->
 > Переклад README.md для версії 0.5.0 (2026-12-07). Еталоном є англійська версія: якщо тексти розходяться, правильною вважається вона.
 
 Продовження дозволу на проживання, зміна роботи, переїзд на іншу квартиру, подання PIT, лікарняний, допомога на дітей або просто питання, чи ви ще застраховані: кожна з цих справ стосується іншої установи, іншого порталу й іншого строку, і все польською мовою.
@@ -127,16 +128,26 @@ Cursor читає навички з `~/.claude/skills`, `~/.codex/skills`, `.age
 </details>
 
 <details>
-<summary><b>ChatGPT</b> / <b>claude.ai</b> (вебверсія та настільні застосунки)</summary>
+<summary><b>ChatGPT</b> / <b>Gemini</b> / <b>claude.ai</b> (вебверсія та настільні застосунки)</summary>
+
+**Браузерний агент** (агент проходить портали разом з вами, входите й підписуєте ви):
+- **claude.ai:** [Claude in Chrome](https://claude.com/chrome) із завантаженими навичками (нижче).
+- **ChatGPT:** режим агента. Він працює в браузері в хмарі: для входу й підпису ви берете керування на себе, а підтвердження (UPO тощо) зберігаєте у власну папку.
+- **Gemini:** браузерний агент Gemini, якщо ваш план його має, разом із Gem нижче.
+
+**Навички або файл знань** (без браузерного агента асистент веде вас крок за кроком: офіційна адреса, точна польська назва кнопки чи поля, що має з'явитися далі; `pl-gov-basics` §5a):
 
 ```bash
-./install.sh --zip       # builds dist/<skill>.zip, one per skill
+./install.sh --zip       # dist/<skill>.zip, по одному zip на навичку
+./install.sh --chat      # dist/chat/: instructions.md + pl-gov-skills-knowledge.md (усі навички в одному файлі)
 ```
 
-- **ChatGPT:** Skills → Add → Upload, по одному zip-архіву на навичку. Адміністраторам робочого простору, можливо, доведеться дозволити завантаження навичок.
-- **claude.ai:** Settings → Capabilities → Skills → Upload.
-- Завантажте також `pl-gov-basics`.
-- Для кроків, що керують браузером, потрібен агент із доступом до браузера. У чат-застосунках навички працюють як покрокові контрольні списки.
+Не клонували репозиторій? Ті самі файли є в [Releases](https://github.com/bbuyukyuksel/pl-gov-skills/releases).
+
+- **ChatGPT:** Skills → Add → Upload, по одному zip на навичку (може знадобитися дозвіл адміністратора робочого простору). Або GPT / Проєкт: вставте `instructions.md`, додайте файл знань.
+- **Gemini:** Gems → Новий Gem: вставте `instructions.md` в інструкції, додайте `pl-gov-skills-knowledge.md` як знання.
+- **claude.ai:** Settings → Capabilities → Skills → Upload, по одному zip на навичку. Або Проєкт із тими самими двома файлами.
+- Завантажуючи zip-архіви, додайте також `pl-gov-basics`.
 </details>
 
 <details>
@@ -199,7 +210,7 @@ documents/
 CASE_LOG.md             що зроблено, коли, ідентифікатори повідомлень, рішення, джерела, наступні строки
 ```
 
-Для кроків у браузері агенту потрібне керування браузером, наприклад [Claude in Chrome](https://claude.com/chrome). Без нього навички все одно працюють як точні покрокові контрольні списки.
+Для кроків у браузері агенту потрібне керування браузером, наприклад [Claude in Chrome](https://claude.com/chrome) або режим агента в ChatGPT. Без нього асистент веде вас крок за кроком, а натискаєте ви (див. встановлення для ChatGPT / Gemini / claude.ai).
 
 ## Безпека та конфіденційність
 

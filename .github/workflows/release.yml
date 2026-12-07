@@ -22,11 +22,13 @@ jobs:
         run: |
           python3 tools/scan_personal_data.py
           python3 tools/scan_personal_data.py --range "${GITHUB_SHA}"
+          python3 tools/check_commit_trailers.py --range "${GITHUB_SHA}"
           python3 -m unittest discover -s tools/tests
           python3 tools/validate_skills.py
       - name: Build zips and checksums
         run: |
           ./install.sh --zip
+          ./install.sh --chat          # dist/pl-gov-skills-chat.zip for Gemini Gems / ChatGPT and Claude Projects
           cd dist && sha256sum *.zip > SHA256SUMS
       - name: Publish the release
         env:

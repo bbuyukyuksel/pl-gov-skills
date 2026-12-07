@@ -15,12 +15,13 @@
 ![Cursor](https://img.shields.io/badge/Cursor-skills-000000)
 ![Antigravity](https://img.shields.io/badge/Antigravity-skills-34A853)
 ![ChatGPT](https://img.shields.io/badge/ChatGPT-skill%20upload-10A37F)
+![Gemini](https://img.shields.io/badge/Gemini-Gem-8E75B2)
 
 </div>
 
 ---
 
-<!-- translation-of: 0.5.0 -->
+<!-- translation-of: 0.6.0 -->
 > README.md'nin 0.5.0 sürümü (2026-12-07) için çevirisidir. Esas metin İngilizce sürümdür: ikisi farklıysa İngilizce sürüm geçerlidir.
 
 Oturum iznini yenilemek, iş değiştirmek, taşınmak, PIT beyannamesi vermek, hastalık izni, çocuk yardımları ya da hâlâ sigortalı olup olmadığınızı merak etmek: bunların her biri farklı bir kurum, farklı bir portal ve farklı bir süre demek, hepsi de Lehçe.
@@ -127,16 +128,26 @@ Yüklenen skill'leri görmek için agent panelindeki *Customizations* bölümün
 </details>
 
 <details>
-<summary><b>ChatGPT</b> / <b>claude.ai</b> (web ve masaüstü uygulamaları)</summary>
+<summary><b>ChatGPT</b> / <b>Gemini</b> / <b>claude.ai</b> (web ve masaüstü uygulamaları)</summary>
+
+**Tarayıcı agent'ı** (agent portallarda sizinle birlikte ilerler, giriş ve imzayı siz yaparsınız):
+- **claude.ai:** [Claude in Chrome](https://claude.com/chrome), skill'ler yüklü olarak (aşağıda).
+- **ChatGPT:** agent modu. Bulutta bir tarayıcıda çalışır: giriş ve imza için kontrolü siz alırsınız, belgeleri (UPO vb.) kendi klasörünüze kaydedersiniz.
+- **Gemini:** planınızda varsa Gemini'nin tarayıcı agent'ı, aşağıdaki Gem ile.
+
+**Skill veya bilgi dosyası** (tarayıcı agent'ı yoksa asistan sizi adım adım yönlendirir: resmi adres, Lehçe buton/alan adı, sonra ne görmeniz gerektiği; `pl-gov-basics` §5a):
 
 ```bash
-./install.sh --zip       # builds dist/<skill>.zip, one per skill
+./install.sh --zip       # dist/<skill>.zip, her skill için bir zip
+./install.sh --chat      # dist/chat/: instructions.md + pl-gov-skills-knowledge.md (tüm skill'ler tek dosyada)
 ```
 
-- **ChatGPT:** Skills → Add → Upload, her skill için bir zip. Workspace yöneticilerinin skill yüklemeye izin vermesi gerekebilir.
-- **claude.ai:** Settings → Capabilities → Skills → Upload.
-- `pl-gov-basics`'i de yükleyin.
-- Tarayıcıda yapılan adımlar için tarayıcı kullanabilen bir agent gerekir. Sohbet uygulamalarında skill'ler adım adım kontrol listesi olarak çalışır.
+Repoyu klonlamadınız mı? Aynı dosyaları [Releases](https://github.com/bbuyukyuksel/pl-gov-skills/releases) sayfasından indirin.
+
+- **ChatGPT:** Skills → Add → Upload, her skill için bir zip (workspace yöneticisinin izin vermesi gerekebilir). Ya da bir GPT / Proje: `instructions.md`'yi talimatlara yapıştırın, bilgi dosyasını ekleyin.
+- **Gemini:** Gems → Yeni Gem: `instructions.md`'yi talimatlara yapıştırın, `pl-gov-skills-knowledge.md`'yi bilgi olarak ekleyin.
+- **claude.ai:** Settings → Capabilities → Skills → Upload, her skill için bir zip. Ya da aynı iki dosyayla bir Proje.
+- Zip'lerle yüklüyorsanız `pl-gov-basics`'i de yükleyin.
 </details>
 
 <details>
@@ -199,7 +210,7 @@ documents/
 CASE_LOG.md             ne, ne zaman yapıldı; mesaj numaraları, kararlar, kaynaklar, sıradaki süreler
 ```
 
-Tarayıcı adımları için agent'ın tarayıcıyı kontrol edebilmesi gerekir, örneğin [Claude in Chrome](https://claude.com/chrome). Bu olmadan da skill'ler ayrıntılı, adım adım kontrol listeleri olarak çalışır.
+Tarayıcı adımları için agent'ın tarayıcıyı kontrol edebilmesi gerekir, örneğin [Claude in Chrome](https://claude.com/chrome) ya da ChatGPT agent modu. Bu olmadan asistan sizi adım adım yönlendirir, tıklamaları siz yaparsınız (ChatGPT / Gemini / claude.ai kurulum notlarına bakın).
 
 ## Güvenlik ve gizlilik
 

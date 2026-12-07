@@ -2,6 +2,11 @@
 
 Repo versions follow SemVer (`.claude-plugin/plugin.json`). Each skill also has its own `metadata.version`, `last-verified` and `review-after` in its front matter.
 
+## 0.6.0 — 2026-12-07
+- **Chat apps:** `./install.sh --chat` builds `dist/chat/` (short `instructions.md` + one `pl-gov-skills-knowledge.md` with every skill) for a Gemini Gem, a ChatGPT GPT or Project, or a Claude Project; the release ships it as `pl-gov-skills-chat.zip`. README (all languages) covers ChatGPT, Gemini and claude.ai: browser agents (Claude in Chrome, ChatGPT agent mode, Gemini's browser agent) and skill or knowledge upload.
+- `pl-gov-basics` 1.4.0: new §5a, browser agent or guided chat. Remote browsers (save proofs locally, uploads go to the provider); guided mode gives one step at a time with the official URL and the exact Polish label, asks for a read-back, and keeps the case log in the chat.
+- **Repo rule:** commit messages name human authors only; no AI co-author trailers or tool signatures. `tools/check_commit_trailers.py` runs in the commit-msg and pre-push hooks, in CI and before a release. Earlier commits were rewritten to drop such trailers.
+
 ## 0.5.0 — 2026-12-07
 - **New skills** (each with a verification log of Polish quotes in `sources/verification/`):
   - `pl-start-here` (profile and routing for Poles, EU citizens and non-EU foreigners);

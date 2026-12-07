@@ -7,7 +7,8 @@ Thanks for helping keep these skills correct. Polish rules change often, and eve
 2. **No personal data, ever.** No real names, PESEL/NIP, document numbers, addresses, e-mails, phone numbers, employers, case dates, screenshots or files from a real case. Invent generic examples ("Example Sp. z o.o.", "ul. Przykładowa 1").
 3. **Version and date.** For each skill you change, bump `metadata.version` (patch: wording/fix · minor: new rule/section · major: changed workflow), set `metadata.last-verified` to the day you checked and move `metadata.review-after` (6 months; tax skills: next 15 February), then run `python3 tools/validate_skills.py --fix-banners`. Add a line to `CHANGELOG.md`. CI rejects a changed skill without a version bump.
 4. **New official document?** Add it to `sources/manifest.json` and run `python3 tools/check_sources.py --update`. Only official blank forms and brochures; any other binary (scan, screenshot, filled form) is blocked.
-5. **Changed the scanner?** Add synthetic cases to `tools/tests/test_scan.py` (build values at run time, never as literals) and run `python3 -m unittest discover -s tools/tests`.
+5. **Human authors only.** Commit messages carry no AI co-author trailers or tool signatures (`Co-Authored-By: Claude …`, `Co-authored-by: Copilot …`, "Generated with …", session links), whatever tool helped you. You are the author. The commit-msg and pre-push hooks and CI reject them (`tools/check_commit_trailers.py`).
+6. **Changed the scanner?** Add synthetic cases to `tools/tests/test_scan.py` (build values at run time, never as literals) and run `python3 -m unittest discover -s tools/tests`.
 
 ## Workflow
 ```bash

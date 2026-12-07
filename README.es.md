@@ -15,12 +15,13 @@
 ![Cursor](https://img.shields.io/badge/Cursor-skills-000000)
 ![Antigravity](https://img.shields.io/badge/Antigravity-skills-34A853)
 ![ChatGPT](https://img.shields.io/badge/ChatGPT-skill%20upload-10A37F)
+![Gemini](https://img.shields.io/badge/Gemini-Gem-8E75B2)
 
 </div>
 
 ---
 
-<!-- translation-of: 0.5.0 -->
+<!-- translation-of: 0.6.0 -->
 > Traducción de README.md para la versión 0.5.0 (2026-12-07). La versión en inglés es la de referencia: si no coinciden, vale la inglesa.
 
 Renovar el permiso de residencia, cambiar de trabajo, mudarse de piso, presentar el PIT (declaración de la renta), una baja por enfermedad, las prestaciones por hijos o la duda de si sigues asegurado: cada una de estas cosas pasa por otra oficina, otro portal y otro plazo, y todo en polaco.
@@ -127,16 +128,26 @@ Mira *Customizations* en el panel del agente para ver las skills cargadas. Las v
 </details>
 
 <details>
-<summary><b>ChatGPT</b> / <b>claude.ai</b> (web y aplicaciones de escritorio)</summary>
+<summary><b>ChatGPT</b> / <b>Gemini</b> / <b>claude.ai</b> (web y aplicaciones de escritorio)</summary>
+
+**Agente de navegador** (el agente recorre los portales contigo; tú inicias sesión y firmas):
+- **claude.ai:** [Claude in Chrome](https://claude.com/chrome), con las skills subidas (abajo).
+- **ChatGPT:** modo agente. Funciona en un navegador en la nube: tomas el control para iniciar sesión y firmar, y guardas los justificantes (UPO, etc.) en tu propia carpeta.
+- **Gemini:** el agente de navegador de Gemini, si tu plan lo incluye, con la Gem de abajo.
+
+**Skills o archivo de conocimiento** (sin agente de navegador, el asistente te guía paso a paso: URL oficial, nombre exacto en polaco del botón o campo, qué deberías ver después; `pl-gov-basics` §5a):
 
 ```bash
-./install.sh --zip       # builds dist/<skill>.zip, one per skill
+./install.sh --zip       # dist/<skill>.zip, un zip por skill
+./install.sh --chat      # dist/chat/: instructions.md + pl-gov-skills-knowledge.md (todas las skills en un archivo)
 ```
 
-- **ChatGPT:** Skills → Add → Upload, un zip por skill. Puede que los administradores del espacio de trabajo tengan que permitir la subida de skills.
-- **claude.ai:** Settings → Capabilities → Skills → Upload.
-- Sube también `pl-gov-basics`.
-- Los pasos que manejan el navegador requieren un agente capaz de usarlo. En las aplicaciones de chat, las skills funcionan como listas de comprobación guiadas.
+¿Sin clonar el repo? Descarga los mismos archivos en [Releases](https://github.com/bbuyukyuksel/pl-gov-skills/releases).
+
+- **ChatGPT:** Skills → Add → Upload, un zip por skill (puede que el administrador del espacio de trabajo tenga que permitirlo). O un GPT / Proyecto: pega `instructions.md` y añade el archivo de conocimiento.
+- **Gemini:** Gems → Nueva Gem: pega `instructions.md` en las instrucciones y añade `pl-gov-skills-knowledge.md` como conocimiento.
+- **claude.ai:** Settings → Capabilities → Skills → Upload, un zip por skill. O un Proyecto con los mismos dos archivos.
+- Si subes zips, sube también `pl-gov-basics`.
 </details>
 
 <details>
@@ -199,7 +210,7 @@ documents/
 CASE_LOG.md             qué se hizo, cuándo, ID de mensajes, decisiones, fuentes, próximos plazos
 ```
 
-Para los pasos en el navegador, el agente necesita poder controlarlo, por ejemplo con [Claude in Chrome](https://claude.com/chrome). Sin eso, las skills siguen funcionando como listas de comprobación precisas, paso a paso.
+Para los pasos en el navegador, el agente necesita poder controlarlo, por ejemplo con [Claude in Chrome](https://claude.com/chrome) o el modo agente de ChatGPT. Sin eso, el asistente te guía paso a paso y tú haces clic (consulta la instalación para ChatGPT / Gemini / claude.ai).
 
 ## Seguridad y privacidad
 

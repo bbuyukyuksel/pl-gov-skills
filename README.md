@@ -15,6 +15,7 @@
 ![Cursor](https://img.shields.io/badge/Cursor-skills-000000)
 ![Antigravity](https://img.shields.io/badge/Antigravity-skills-34A853)
 ![ChatGPT](https://img.shields.io/badge/ChatGPT-skill%20upload-10A37F)
+![Gemini](https://img.shields.io/badge/Gemini-Gem-8E75B2)
 
 </div>
 
@@ -124,16 +125,26 @@ Check *Customizations* in the agent panel to see the loaded skills. Older versio
 </details>
 
 <details>
-<summary><b>ChatGPT</b> / <b>claude.ai</b> (web & desktop apps)</summary>
+<summary><b>ChatGPT</b> / <b>Gemini</b> / <b>claude.ai</b> (web & desktop apps)</summary>
+
+**Browser agent** (the agent clicks through the portals with you, you log in and sign):
+- **claude.ai:** [Claude in Chrome](https://claude.com/chrome), with the skills uploaded (below).
+- **ChatGPT:** agent mode. It runs in a browser in the cloud: you take over for login and signing, and you save the proofs to your own folder.
+- **Gemini:** a Gemini browser agent, where your plan offers one, with the Gem below.
+
+**Skills or knowledge** (without a browser agent the assistant guides you one step at a time: official URL, exact Polish label, what you should see next; `pl-gov-basics` §5a):
 
 ```bash
-./install.sh --zip       # builds dist/<skill>.zip, one per skill
+./install.sh --zip       # dist/<skill>.zip, one per skill
+./install.sh --chat      # dist/chat/: instructions.md + pl-gov-skills-knowledge.md (all skills in one file)
 ```
 
-- **ChatGPT:** Skills → Add → Upload, one zip per skill. Workspace admins may need to allow skill uploads.
-- **claude.ai:** Settings → Capabilities → Skills → Upload.
-- Upload `pl-gov-basics` too.
-- The browser-driving steps need a browser-capable agent. In chat apps the skills work as guided checklists.
+No clone? Download the same files from [Releases](https://github.com/bbuyukyuksel/pl-gov-skills/releases).
+
+- **ChatGPT:** Skills → Add → Upload, one zip per skill (workspace admins may need to allow it). Or a GPT / Project: paste `instructions.md`, add the knowledge file.
+- **Gemini:** Gems → New Gem: paste `instructions.md` into the instructions, add `pl-gov-skills-knowledge.md` as knowledge.
+- **claude.ai:** Settings → Capabilities → Skills → Upload, one zip per skill. Or a Project with the same two files.
+- With skill zips, upload `pl-gov-basics` too.
 </details>
 
 <details>
@@ -196,7 +207,7 @@ documents/
 CASE_LOG.md             what was done, when, message IDs, decisions, sources, next deadlines
 ```
 
-For the browser steps the agent needs browser control, e.g. [Claude in Chrome](https://claude.com/chrome). Without it, the skills still work as precise, step-by-step checklists.
+For the browser steps the agent needs browser control, e.g. [Claude in Chrome](https://claude.com/chrome) or ChatGPT agent mode. Without it, the assistant guides you one step at a time and you click (see the ChatGPT / Gemini / claude.ai install notes).
 
 ## Safety & privacy
 

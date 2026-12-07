@@ -41,6 +41,13 @@ jobs:
           else
             python3 tools/scan_personal_data.py --range "${{ github.event.before }}..${{ github.sha }}"
           fi
+      - name: Commit messages name human authors only (no AI co-author trailers)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/check_commit_trailers.py --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            python3 tools/check_commit_trailers.py --range "${{ github.sha }}"
+          fi
       - name: Personal-data scan, PR title and body
         if: github.event_name == 'pull_request'
         env:

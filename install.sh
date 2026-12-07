@@ -6,6 +6,7 @@
 #   ./install.sh --dir ~/some/skills # any folder that takes <name>/SKILL.md
 #   ./install.sh --project ~/myproj  # project-local: .claude/skills, .agents/skills + AGENTS.md block
 #   ./install.sh --zip               # dist/<skill>.zip for ChatGPT / claude.ai upload
+#   ./install.sh --chat              # dist/chat/: instructions + one knowledge file (Gemini Gem, ChatGPT GPT/Project, Claude Project)
 #   ./install.sh --copy ...          # copy instead of symlink (default: symlink, so `git pull` updates)
 #   ./install.sh --uninstall ...     # remove what this script installed (alias: --disable; --enable = install)
 #   ./install.sh --dev               # contributors: enable the privacy/validation git hooks in this clone
@@ -42,8 +43,9 @@ while [ $# -gt 0 ]; do
     --dir) [ $# -ge 2 ] || { echo "--dir needs a path" >&2; exit 2; }; DIRS+=("$2"); shift ;;
     --project) [ $# -ge 2 ] || { echo "--project needs a path" >&2; exit 2; }; PROJECT="$2"; shift ;;
     --zip) ACTION=zip ;;
+    --chat) ACTION=chat ;;
     --dev) git -C "$REPO" config core.hooksPath .githooks && echo "git hooks enabled (.githooks: pre-commit, commit-msg, pre-push)"; exit 0 ;;
-    -h|--help) sed -n "2,12p" "$0"; exit 0 ;;
+    -h|--help) sed -n "2,13p" "$0"; exit 0 ;;
     -*) echo "unknown option: $1 (see --help)" >&2; exit 2 ;;
     *) TARGETS+=("$1") ;;
   esac
@@ -56,6 +58,31 @@ if [ "$ACTION" = zip ]; then
   mkdir -p "$REPO/dist"; rm -f "$REPO/dist"/*.zip
   for s in "$SRC"/*/; do n="$(basename "$s")"; (cd "$SRC" && zip -qr "$REPO/dist/$n.zip" "$n" -x '*.DS_Store'); echo "  dist/$n.zip"; done
   echo "Upload each zip in ChatGPT (Skills > Add > Upload) or claude.ai (Settings > Capabilities > Skills)."; exit 0
+fi
+
+# Chat apps without skill upload (Gemini Gems) or with project knowledge (ChatGPT GPTs/Projects,
+# Claude Projects): paste instructions.md, add the knowledge file. pl-gov-basics and pl-start-here first.
+if [ "$ACTION" = chat ]; then
+  out="$REPO/dist/chat"; mkdir -p "$out"; rm -f "$out"/*
+  cp "$REPO/tools/chat/instructions.md" "$out/instructions.md"
+  k="$out/pl-gov-skills-knowledge.md"
+  { echo "# pl-gov-skills: knowledge file"
+    echo
+    echo "Built from https://github.com/bbuyukyuksel/pl-gov-skills ($(git -C "$REPO" describe --always --dirty 2>/dev/null || echo unknown), $(date +%Y-%m-%d)). Each section is one skill; links between files refer to sections of this file."
+    for n in pl-gov-basics pl-start-here $(cd "$SRC" && ls -d pl-*/ | tr -d / | grep -vx 'pl-gov-basics\|pl-start-here'); do
+      echo; echo "---"; echo; echo "<!-- skill: $n -->"
+      cat "$SRC/$n/SKILL.md"
+      for f in "$SRC/$n"/*.md; do
+        [ "$(basename "$f")" = SKILL.md ] && continue
+        echo; echo "<!-- $n/$(basename "$f") -->"; cat "$f"
+      done
+    done; } > "$k"
+  (cd "$REPO/dist" && rm -f pl-gov-skills-chat.zip && zip -qr pl-gov-skills-chat.zip chat -x '*.DS_Store')
+  echo "  dist/chat/instructions.md ($(wc -c < "$out/instructions.md" | tr -d ' ') bytes)"
+  echo "  dist/chat/pl-gov-skills-knowledge.md ($(wc -c < "$k" | tr -d ' ') bytes)"
+  echo "  dist/pl-gov-skills-chat.zip"
+  echo "Gemini: Gems > New Gem: paste instructions.md, add the knowledge file. ChatGPT: a GPT or Project with the same two. claude.ai: a Project (instructions + knowledge)."
+  exit 0
 fi
 
 if [ ${#TARGETS[@]} -eq 0 ] && [ ${#DIRS[@]} -eq 0 ] && [ -z "$PROJECT" ]; then

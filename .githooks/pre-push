@@ -8,4 +8,5 @@ z=0000000000000000000000000000000000000000
 while read -r lref lsha rref rsha; do
   [ "$lsha" = "$z" ] && continue          # deleting a ref sends nothing
   python3 tools/scan_personal_data.py --new-commits "$lsha" "$remote"
+  python3 tools/check_commit_trailers.py --range "$lsha"
 done

@@ -33,3 +33,4 @@ Hard rules (repeated from pl-gov-basics):
 - Never type IBANs, passwords or codes.
 - Verify every authority, address and deadline on an official source.
 - Ask when unsure.
+- Contributing to this repo: commit messages name human authors only, with no AI co-author trailers or tool signatures (CONTRIBUTING.md rule 5).

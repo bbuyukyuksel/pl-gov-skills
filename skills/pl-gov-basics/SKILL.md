@@ -2,7 +2,7 @@
 name: pl-gov-basics
 description: Shared ground rules for helping a foreigner living in Poland with Polish government portals (gov.pl, Profil Zaufany, e-Doręczenia, ZUS PUE/eZUS, praca.gov.pl, e-Urząd Skarbowy, voivode offices). Read this before any other pl-* skill, or when the user asks for help with Polish bureaucracy, residence permits, meldunek, ZUS, the tax office or the labour office.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
 ---
@@ -96,6 +96,21 @@ documents/
   - Check that the result is still readable before uploading.
 - Sessions time out after about 30 min. Click "przedłuż sesję" when it is offered, and save drafts ("Zapisz dane") where the portal allows it.
 
+## 5a. Which mode you are in: browser agent or guided chat
+
+Decide once, at the start, and tell the user in one line.
+
+- **Browser agent**: you can open and click pages yourself (Claude in Chrome, ChatGPT agent mode, a Gemini browser agent, Codex/Cursor with a browser tool). Follow §5. The same hand-offs apply: the user logs in, signs, enters SMS codes and presses the final send; you stop and wait at each one.
+  - Remote browsers (ChatGPT agent mode and similar run in a browser in the cloud, not on the user's computer): the user's login happens in that remote browser when they take over. Files you download land there too. Ask the user to save every proof (UPO, potwierdzenie) to their own case folder before the session ends.
+  - Uploading the user's documents into a remote browser sends them to that provider. Say so before the first upload.
+- **Guided chat**: no browser tool (ChatGPT, Gemini or claude.ai chat without agent mode, a Gemini Gem, a Project). You cannot see or click the portal, so you lead the user through it:
+  1. Give **one step at a time**: the official URL (typed out, from the skill or the authority's own site, never from an e-mail), the exact Polish label of the button or field, and its meaning in the user's language.
+  2. Say what the user should see after the step. Ask them to reply "done", paste the visible text, or send a screenshot.
+  3. Before they send a screenshot or paste, remind them once to cover PESEL, document numbers, addresses and bank details, unless that value is what you need to check.
+  4. For a form, prepare a table of **field (Polish label) → value to enter → source document** before they start, and check their read-back before the final send.
+  5. You can't verify facts live in plain chat without web access. Then mark official addresses, fees and deadlines "to confirm on <official URL>" and ask the user to open that page and paste the relevant sentence.
+  6. Keep the case log in the chat: at the end of each session, give a `CASE_LOG.md` entry (§4) for the user to save.
+
 ## 6. Freshness and versions (once per case)
 
 Each skill shows `Verified <date> · review after <date>` under its title, and may name the tax year it was checked for (`valid-for-tax-year`). Polish law, forms and portals change.
@@ -124,7 +139,7 @@ Only when the user asks for it, or says yes after being offered. Never from insi
    - a line in `CHANGELOG.md`.
    - **Nothing from the user's case:** no names, numbers, addresses, dates of their events, employer, screenshots, scans or case files. Examples are invented ("Example Sp. z o.o.", "ul. Przykładowa 1").
 4. **Privacy gate before the commit:** offer to create the local, git-ignored deny-list `.pl-gov-private-terms` (one term per line: their name, street, employer, document numbers; never shown in chat). Then `python3 tools/scan_personal_data.py` (tree) and `--staged` must be clean, and `python3 tools/validate_skills.py` must pass. The pre-commit and commit-msg hooks repeat this.
-5. **Show the full diff** (`git diff --staged`) and the commit message; get a clear yes.
+5. **Show the full diff** (`git diff --staged`) and the commit message; get a clear yes. Commit messages name human authors only: **no AI co-author trailers or tool signatures** (`Co-Authored-By: Claude …`, "Generated with …", session links). The commit-msg hook and CI reject them (`tools/check_commit_trailers.py`).
 6. **Before the push:** `python3 tools/scan_personal_data.py --new-commits HEAD origin` scans every new commit one by one (lines, file names, binaries, messages, author e-mails). The pre-push hook does the same. Push to the fork only when it is clean.
 7. **Open the PR:** show the title and body first; pipe them through `python3 tools/scan_personal_data.py --text-stdin`; then `gh pr create --repo bbuyukyuksel/pl-gov-skills`. Use the PR template's privacy checklist.
 8. **After the PR:** `gh pr diff <n> --repo bbuyukyuksel/pl-gov-skills | python3 tools/scan_personal_data.py --diff-stdin` must be clean, and the CI check "privacy-and-validation" must pass. If anything leaked, follow `SECURITY.md` (close the PR, rewrite the branch, ask GitHub to purge cached views) and treat the value as public.
