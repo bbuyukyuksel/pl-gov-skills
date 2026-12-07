@@ -208,6 +208,30 @@
         "/media/9719/broszura-do-pit-36s-za-2023r.pdf",
         "/media/9729/broszura-pit-37-za-2023-r.pdf"
       ]
+    },
+    {
+      "id": "labour-market-act",
+      "kind": "eli-act",
+      "title": "Ustawa o rynku pracy i służbach zatrudnienia (2025), amendments watched via ELI",
+      "eli": "DU/2025/620",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf",
+      "used_by": [
+        "pl-notify-job-change"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 1575 read for art. 62, 63, 67, 218, 239.",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "population-register-act",
+      "kind": "eli-act",
+      "title": "Ustawa o ewidencji ludności, amendments watched via ELI",
+      "eli": "DU/2010/1427",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/384/text.pdf",
+      "used_by": [
+        "pl-register-address"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 384 read for art. 27, 40-43.",
+      "reviewed": "2026-12-07"
     }
   ]
 }

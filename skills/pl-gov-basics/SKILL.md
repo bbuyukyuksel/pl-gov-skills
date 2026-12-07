@@ -2,7 +2,7 @@
 name: pl-gov-basics
 description: Shared ground rules for helping a foreigner living in Poland with Polish government portals (gov.pl, Profil Zaufany, e-Doręczenia, ZUS PUE/eZUS, praca.gov.pl, e-Urząd Skarbowy, voivode offices). Read this before any other pl-* skill, or when the user asks for help with Polish bureaucracy, residence permits, meldunek, ZUS, the tax office or the labour office.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
 ---
@@ -28,7 +28,7 @@ The other `pl-*` skills build on this one. Read it first.
 
 ## 2. Intake: collect this once, store it in the case log
 
-- Citizenship; EU/EFTA or not. This matters: several e-services are **only for PL/EU/EFTA citizens** (e.g. online zameldowanie).
+- Citizenship; EU/EFTA or not. This matters: deadlines differ (e.g. meldunek: 4th day for non-EU foreigners, 30th day for EU citizens) and several e-services have been **only for PL/EU/EFTA citizens** (e.g. online zameldowanie).
 - Residence title: permit type (e.g. Blue Card = zezwolenie na pobyt czasowy, art. 127 ustawy o cudzoziemcach), card number, the issuing **voivode** (printed on the card), and the validity date.
 - PESEL, current address, city/district (dzielnica), and whether there is an active meldunek.
 - Whether the user has Profil Zaufany and an e-Doręczenia address (`AE:PL-…`).

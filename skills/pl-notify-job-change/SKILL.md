@@ -2,14 +2,15 @@
 name: pl-notify-job-change
 description: Guide a foreigner in Poland through what must be reported when they LOSE a job or START a new one - notifying the voivode for work-linked residence permits (EU Blue Card, single permit), registering as unemployed at the labour office (KRB on praca.gov.pl, zasiłek, NFZ cover), and reporting a new job to the labour office. Collects the right documents, picks the competent authority and verifies its official address first. Use on "I lost my job", "I was fired / laid off", "my contract ended", "I found a new job", "register as unemployed", "notify the voivode".
 metadata:
-  version: "1.1.0"
-  last-verified: "2026-12-05"
-  review-after: "2027-06-05"
+  version: "1.2.0"
+  last-verified: "2026-12-07"
+  sources: "labour-market-act"
+  review-after: "2027-06-07"
 ---
 
 # Job loss or new job: who to notify, with what, by when
 
-> **Verified 2026-12-05** · review after 2027-06-05 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
+> **Verified 2026-12-07** · review after 2027-06-07 · laws and portals change: run the freshness check in `pl-gov-basics` §6 before relying on this. Answer in the user's language.
 
 
 Read `pl-gov-basics` first. Sending letters is covered by `pl-check-box`. The KRB form details are in [KRB.md](KRB.md).
@@ -54,7 +55,7 @@ Collect and write these into the case log:
 ### A2. Register as unemployed (labour office, KRB)
 
 - **Why quickly:**
-  - The registration date starts the status, the benefit (zasiłek; eligibility needs ≥ 365 days of contributions in the last 18 months) and NFZ health insurance for the user and declared family members.
+  - The registration date starts the status, the benefit (zasiłek: from the registration day, if in the **18 months before registration** the user worked a total of **at least 365 days** with pay of at least the minimum wage and Fundusz Pracy contributions, art. 218 ust. 1 of the 2025 labour-market act) and NFZ health insurance for the user and declared family members.
   - Health cover from the job lasts only about 30 days after it ends.
 - **Which office:** the powiatowy urząd pracy (PUP) for the place of **residence**. In big cities it is a municipal office, e.g. Warszawa → Urząd Pracy m.st. Warszawy; check the city's site for the exact name.
   - No meldunek? The user can still register where they actually live. Note it, and suggest fixing the meldunek (`pl-register-address`).
@@ -68,11 +69,12 @@ Collect and write these into the case log:
   - Watch the praca.gov.pl inbox, e-mail and e-Doręczenia for the **summons to the first visit**. Missing it can cost the status.
   - Add the świadectwo pracy later through the PSZ-KRBU form if it was missing.
 - **Obligations to tell the user:**
-  - Report any change within 7 days.
-  - Report sick leave within 2 days and send the certificate within 7.
-  - Report any work, including umowa zlecenie / o dzieło, within 7 days.
-  - Appear when summoned.
-  - Status lasts up to 3 years.
+  - Report **any change** in the data or statements given at registration within **7 days**, online or in person (art. 62 ust. 1).
+  - Report anything that ends the status (a job, umowa zlecenie / o dzieło, a business, leaving Poland…) within **7 days** (art. 67).
+  - **Sick leave:** tell the PUP within **2 days** of the doctor's certificate (e-ZLA) and deliver its printout within **7 days** of receiving it (art. 239 ust. 2). It matters most while the benefit is paid.
+  - Appear when summoned; missing a visit without a valid reason can cost the status.
+  - The status lasts **3 years from registration** unless lost earlier; it is extended by a form of help still in progress and by maternity (art. 63). After it ends, registering again is possible after 90 days.
+  - Source: ustawa z 20 marca 2025 r. o rynku pracy i służbach zatrudnienia, consolidated text Dz.U. 2026 poz. 1575 (manifest id `labour-market-act`).
 
 ### A3. Side checks
 
