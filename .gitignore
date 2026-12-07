@@ -10,3 +10,5 @@ dist/
 # local deny-list for the personal-data scanner (never commit)
 .pl-gov-private-terms
 sources/CHANGES.md
+__pycache__/
+*.pyc

@@ -41,8 +41,9 @@
       "bytes": 844955,
       "retrieved": "2026-12-07",
       "used_by": [
-        "pl-report-extra-income",
-        "pl-check-tax-office"
+        "pl-check-tax-office",
+        "pl-file-pit37",
+        "pl-report-extra-income"
       ],
       "local_copy": "sources/forms/tax-year-2025/PIT-36_broszura_2025.pdf",
       "kind": "file",
@@ -89,6 +90,7 @@
       "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf",
       "used_by": [
         "pl-check-tax-office",
+        "pl-file-pit37",
         "pl-report-extra-income"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 592 and every amending act listed in sources/eli/DU-1991-350.txt reviewed, incl. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542, 1556, 1585, 1586, 1609. None changes the rules in these skills for tax years 2025-2026. Recorded in pl-report-extra-income: from 2027 art. 30a ust. 1 pkt 3 covers 'other revenue' from savings (poz. 1585) and OKI income is outside the act (poz. 1098). Not used by the skills: employer childcare benefit 1000 zl/month (poz. 1123, from 2028).",
@@ -116,6 +118,7 @@
       "pattern": "/media/\\d+/[^\"]*(?:pit-?3[678]|pit-?11)[^\"]*\\.pdf",
       "used_by": [
         "pl-check-tax-office",
+        "pl-file-pit37",
         "pl-report-extra-income"
       ],
       "known_links": [
@@ -231,6 +234,144 @@
         "pl-register-address"
       ],
       "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 384 read for art. 27, 40-43.",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "pit37-brochure-2025",
+      "kind": "file",
+      "title": "MF Broszura informacyjna do PIT-37 za 2025 r.",
+      "url": "https://podatki.gov.pl/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf",
+      "sha256": "89cae4a89ac5ab02cbbc0b8667dcbf3e85a423c49ab11a1aceaf10c5b5f73877",
+      "bytes": 623380,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-file-pit37"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-37_broszura_2025.pdf",
+      "last_modified": "Thu, 08 Jan 2026 12:30:08 GMT",
+      "etag": "\"1dc809a86488b14\""
+    },
+    {
+      "id": "pit37-form-31",
+      "kind": "file",
+      "title": "Formularz PIT-37(31) (tax year 2025)",
+      "url": "https://www.gov.pl/attachment/fc157458-24fe-4bf6-9474-cd00788e8c39",
+      "sha256": "9afec339c31c24fbb66776bb88c1fe3637313c44dc85d48e2fcf9e57d14b92e3",
+      "bytes": 266678,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-file-pit37"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-37_31_formularz.pdf",
+      "last_modified": "Wed, 18 Jun 2025 09:50:39 GMT",
+      "etag": null
+    },
+    {
+      "id": "pito-brochure-2025",
+      "kind": "file",
+      "title": "MF Broszura informacyjna do PIT/O za 2025 r.",
+      "url": "https://podatki.gov.pl/media/z5abnlba/pit-o-broszura-za-2025-r.pdf",
+      "sha256": "bdd5128ca60b92548429d0954d6ec63c101e9f9f993fff92217b8385dda8eae3",
+      "bytes": 641708,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-file-pit37"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-O_broszura_2025.pdf",
+      "last_modified": "Thu, 08 Jan 2026 12:34:55 GMT",
+      "etag": "\"1dc809b31580b2c\""
+    },
+    {
+      "id": "pito-form-30",
+      "kind": "file",
+      "title": "Formularz PIT/O(30) (tax year 2025)",
+      "url": "https://www.gov.pl/attachment/0c62212d-9b09-42f5-a04d-08b78240d82c",
+      "sha256": "0415cfda7ce3e0ab8300d54939a09d275b4f3e4b3f9fd7b88baf2d935d8fb470",
+      "bytes": 303174,
+      "retrieved": "2026-12-07",
+      "used_by": [
+        "pl-file-pit37"
+      ],
+      "local_copy": "sources/forms/tax-year-2025/PIT-O_30_formularz.pdf",
+      "last_modified": "Thu, 24 Jul 2025 07:23:07 GMT",
+      "etag": null
+    },
+    {
+      "id": "podatki-pit-forms-new",
+      "kind": "listing",
+      "title": "podatki.gov.pl: Formularze PIT (current portal page, forms and brochures)",
+      "url": "https://podatki.gov.pl/podatki-osobiste/pit/formularze-pit",
+      "pattern": "/media/[a-z0-9]+/[^\"]+\\.pdf",
+      "used_by": [
+        "pl-file-pit37"
+      ],
+      "known_links": [
+        "/media/23nduekf/pit_mit_-2.pdf",
+        "/media/2tyaqvuy/pit_wz_-2.pdf",
+        "/media/3lajnllf/pit_se_-4-06.pdf",
+        "/media/533heipr/pit-2a_-8-15.pdf",
+        "/media/b11bmfdz/pit_ds_-6-01.pdf",
+        "/media/firhu0w2/pit-2_-9-20.pdf",
+        "/media/g5ebnm2e/broszura-do-pit-38-za-2025-r.pdf",
+        "/media/i11o5dtk/broszura-do-pit-36-za-2025-r.pdf",
+        "/media/ighbx5ch/pit-d-broszura-za-2025-r.pdf",
+        "/media/jlvjafcd/pit_zg_-8-07-1.pdf",
+        "/media/k0wicjih/pit-nzi_-1-16.pdf",
+        "/media/l5zmaugv/pit_pm_-1.pdf",
+        "/media/litajg0p/pit_ip_-5-02.pdf",
+        "/media/m0reedog/pit-39_-12-03.pdf",
+        "/media/mwch4eli/pit-dz_-2-13.pdf",
+        "/media/ohuitkaw/pit-op_-03-10.pdf",
+        "/media/q2cnuylu/pit_z_-11-02.pdf",
+        "/media/qh2hy552/pit_m_-10-04.pdf",
+        "/media/qjxbmjh1/broszura-do-pit-39-za-2025-r.pdf",
+        "/media/rg3l5cba/pit_br_-7-06.pdf",
+        "/media/ruunabvq/pit-19a-11-_v1-0e.pdf",
+        "/media/s5ankliq/pit-28b_-20-03.pdf",
+        "/media/tqgfka2u/pit-3_-8-15.pdf",
+        "/media/vrelyzas/pit-6_-14-2019.pdf",
+        "/media/vswlf3rz/pit-wzr-02-13.pdf",
+        "/media/werjsgbs/pit-2k_-9-13.pdf",
+        "/media/wjenr1ht/dsf-1_-2-10.pdf",
+        "/media/xlydqvvy/pit-19a_11-05.pdf",
+        "/media/z5abnlba/pit-o-broszura-za-2025-r.pdf",
+        "/media/zzfhmt2c/broszura-pit-37-za-2025-r.pdf"
+      ]
+    },
+    {
+      "id": "kpa",
+      "kind": "eli-act",
+      "title": "Kodeks postępowania administracyjnego (art. 57: counting deadlines), amendments watched via ELI",
+      "eli": "DU/1960/168",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1691/text.pdf",
+      "used_by": [
+        "pl-deadlines"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 1691 read for art. 57. No amendments after the consolidated text affect art. 57 as of 2026-12-07; DU/2026/875 (from 2027-01-01) to re-check then.",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "tax-ordinance",
+      "kind": "eli-act",
+      "title": "Ordynacja podatkowa (art. 12: counting deadlines), amendments watched via ELI",
+      "eli": "DU/1997/926",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf",
+      "used_by": [
+        "pl-deadlines"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2026 poz. 622 read for art. 12. Later amendments: poz. 846 (in force 2026-10-01) only rewords art. 12 § 5 (\"ostatni dzień terminu do wykonania czynności\"); same rule.",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "id": "holidays-act",
+      "kind": "eli-act",
+      "title": "Ustawa o dniach wolnych od pracy, amendments watched via ELI",
+      "eli": "DU/1951/28",
+      "text_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/296/text.pdf",
+      "used_by": [
+        "pl-deadlines"
+      ],
+      "review_notes": "2026-12-07: consolidated text Dz.U. 2025 poz. 296 read for art. 1. Latest amendment DU/2024/1965 (24 December) is included in that text.",
       "reviewed": "2026-12-07"
     }
   ]

@@ -5,6 +5,7 @@ metadata:
   version: "1.0.0"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
+  sources: "kpa,tax-ordinance,holidays-act"
 ---
 
 # Deadlines: one calendar for the case
