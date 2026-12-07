@@ -2,7 +2,7 @@
 name: pl-gov-basics
 description: Shared ground rules for helping a foreigner living in Poland with Polish government portals (gov.pl, Profil Zaufany, e-Doręczenia, ZUS PUE/eZUS, praca.gov.pl, e-Urząd Skarbowy, voivode offices). Read this before any other pl-* skill, or when the user asks for help with Polish bureaucracy, residence permits, meldunek, ZUS, the tax office or the labour office.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
 ---
@@ -139,10 +139,19 @@ Only when the user asks for it, or says yes after being offered. Never from insi
 
 ## 9. Related skills
 
+- `pl-start-here`: start of a new case: profile, then which skills in which order.
+- `pl-deadlines`: one calendar of the case's deadlines (.ics).
 - `pl-check-box`: the e-Doręczenia mailbox (set up, read, collect proofs).
 - `pl-notify-job-change`: job loss or new job (voivode notice and labour office / KRB registration, documents from the former employer).
 - `pl-register-address`: meldunek (zameldowanie / wymeldowanie).
 - `pl-check-zus`: contributions, insurance status, health insurance, sick pay, summary.
 - `pl-check-ppk`: PPK accounts on MojePPK, new job, withdrawals, leaving Poland.
-- `pl-check-tax-office`: e-Urząd Skarbowy, the competent tax office, **PIT-11 review** ([PIT-11.md](../pl-check-tax-office/PIT-11.md)), PIT-37, arrears.
+- `pl-check-tax-office`: e-Urząd Skarbowy, the competent tax office, **PIT-11 review** ([PIT-11.md](../pl-check-tax-office/PIT-11.md)), arrears.
 - `pl-report-extra-income`: PIT-38 for foreign brokers, crypto, foreign interest and dividends.
+- `pl-digital-identity`: PESEL, PESEL restriction, Profil Zaufany, mObywatel for foreigners, signatures.
+- `pl-check-health-insurance`: NFZ status, 30-day rule, family members, voluntary insurance, eWUŚ/IKP, EHIC.
+- `pl-residence-permit`: temporary residence permits in MOS: deadline, annexes, fees, summonses, appeal, card, duties.
+- `pl-file-pit37`: annual PIT-37: joint/single-parent filing, PIT/O reliefs, Twój e-PIT, refund, korekta.
+- `pl-sick-leave`: sick leave (e-ZLA), sick pay and ZUS benefit, care allowance, controls.
+- `pl-family-benefits`: 800+, Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start.
+- `pl-start-business`: sole proprietorship (JDG): eligibility, CEIDG, tax forms, ZUS stages, VAT, KSeF.

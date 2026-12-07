@@ -16,13 +16,16 @@ Source kinds:
            date. A consolidated-text PDF never changes, so hashing it says nothing.
   listing  an official page that lists forms. The set of links matching "pattern" is compared with
            "known_links": a new form variant or tax year shows up as a new link.
+  page     an official HTML page (gov.pl, zus.pl...) whose text changes for unrelated reasons. Each phrase
+           in "must_contain" (the facts the skills rely on) must still be in the page text (whitespace and
+           case ignored). A missing phrase is reported as "changed": re-read the page.
 Only public URLs are requested; no personal data is ever sent.
 """
-import datetime as dt, hashlib, json, os, re, sys, time, urllib.error, urllib.request
+import datetime as dt, gzip, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "sources", "manifest.json")
-UA = {"User-Agent": "pl-gov-skills-source-check/1.0 (+https://github.com/bbuyukyuksel/pl-gov-skills)"}
+UA = {"User-Agent": "pl-gov-skills-source-check/1.0 (+https://github.com/bbuyukyuksel/pl-gov-skills)", "Accept-Encoding": "identity"}
 ELI = "https://api.sejm.gov.pl/eli/acts/"
 
 
@@ -36,7 +39,10 @@ def request(url, method="GET"):
         try:
             req = urllib.request.Request(url, headers=UA, method=method)
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.headers, (r.read() if method == "GET" else b"")
+                data = r.read() if method == "GET" else b""
+                if data[:2] == b"\x1f\x8b":  # some servers gzip even when asked not to
+                    data = gzip.decompress(data)
+                return r.headers, data
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404, 410):
@@ -107,6 +113,26 @@ def check_listing(s, update):
     return ("changed", "new: " + ", ".join(new)) if new else ("ok", "")
 
 
+def page_text(body):
+    t = body.decode("utf-8", errors="replace")
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", t)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    for a, b in (("&nbsp;", " "), ("&amp;", "&"), ("&quot;", '"'), ("&#39;", "'"), ("&oacute;", "ó"), ("&ndash;", "–")):
+        t = t.replace(a, b)
+    return re.sub(r"\s+", " ", t).lower()
+
+
+def check_page(s, update):
+    _, body = request(s["url"])
+    text = page_text(body)
+    if len(text) < 500:
+        raise Unreachable("page text too short (block page or moved?)")
+    missing = [ph for ph in s.get("must_contain", []) if re.sub(r"\s+", " ", ph).lower() not in text]
+    if update and not missing:
+        s["reviewed"] = dt.date.today().isoformat()
+    return ("changed", "no longer found: " + "; ".join(f'"{m}"' for m in missing)) if missing else ("ok", "")
+
+
 def main(argv):
     update = "--update" in argv
     with open(MANIFEST, encoding="utf-8") as f:
@@ -115,7 +141,7 @@ def main(argv):
     for s in m["sources"]:
         kind = s.get("kind", "file")
         try:
-            status, note = {"file": check_file, "eli-act": check_eli, "listing": check_listing}[kind](s, update)
+            status, note = {"file": check_file, "eli-act": check_eli, "listing": check_listing, "page": check_page}[kind](s, update)
         except Unreachable as e:
             unreachable.append(f"- `{s['id']}` {s.get('url') or ELI + s.get('eli', '')}: {e}")
             continue

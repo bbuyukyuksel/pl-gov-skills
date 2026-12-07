@@ -2,6 +2,21 @@
 
 Repo versions follow SemVer (`.claude-plugin/plugin.json`). Each skill also has its own `metadata.version`, `last-verified` and `review-after` in its front matter.
 
+## 0.5.0 — 2026-12-07
+- **New skills** (each with a verification log of Polish quotes in `sources/verification/`):
+  - `pl-start-here` (profile and routing for Poles, EU citizens and non-EU foreigners);
+  - `pl-deadlines` (case calendar with Polish deadline counting, `.ics` export);
+  - `pl-digital-identity` (PESEL, PESEL restriction, Profil Zaufany, mObywatel for foreigners);
+  - `pl-check-health-insurance` (NFZ cover, 30-day rule, family, voluntary insurance);
+  - `pl-residence-permit` (temporary permits in MOS since 27 April 2026);
+  - `pl-file-pit37` (PIT-37, joint filing, PIT/O reliefs, tax year 2025);
+  - `pl-sick-leave` (e-ZLA, sick pay, ZUS benefit, care allowance, 2026 control rules);
+  - `pl-family-benefits` (800+ with the 2026 conditions for foreigners, Aktywny rodzic, becikowe, Dobry Start);
+  - `pl-start-business` (JDG eligibility by residence title, CEIDG, tax forms, ZUS 2026, VAT, KSeF).
+- **Source watch:** new `page` kind (key phrases on official HTML pages); 80 sources watched, incl. 20+ acts via ELI; gzip-safe requests.
+- `pl-gov-basics` intake no longer assumes a Blue Card; related-skills list extended.
+- Privacy scan now covers untracked files too; `nbp_rate.py` uses Decimal and fails clearly; `install.sh` only touches its own links and removes stale ones.
+
 ## 0.4.0 — 2026-12-07
 - **Freshness:** every skill shows `Verified <date> · review after <date>` under its title, kept in sync with its front matter (`version`, `last-verified`, `review-after`, `valid-for-tax-year`, `sources`) by `tools/validate_skills.py`. Short protocol (pl-gov-basics §6): mention the date once, re-verify what a submission relies on, ask only when something changed, "Rules as of <date>" footer on drafts.
 - **Official source watch** (`tools/check_sources.py`, weekly workflow): fixed documents by hash and HTTP headers, the PIT act by its list of amending acts in the Sejm ELI API (reviewed list in `sources/eli/`), and the MF form pages by their links. Changed and unreachable sources are reported apart; one tracking issue is updated instead of duplicates. Local copies of the **published** PIT-11(29) and PIT-38(18) forms and the 2025 PIT-38/PIT-36 brochures.
