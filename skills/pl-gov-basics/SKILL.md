@@ -29,10 +29,11 @@ The other `pl-*` skills build on this one. Read it first.
 ## 2. Intake: collect this once, store it in the case log
 
 - Citizenship; EU/EFTA or not. This matters: deadlines differ (e.g. meldunek: 4th day for non-EU foreigners, 30th day for EU citizens) and several e-services have been **only for PL/EU/EFTA citizens** (e.g. online zameldowanie).
-- Residence title: permit type (e.g. Blue Card = zezwolenie na pobyt czasowy, art. 127 ustawy o cudzoziemcach), card number, the issuing **voivode** (printed on the card), and the validity date.
+- Non-EU foreigners: the residence title (temporary or permanent permit, Blue Card, student, family, visa, a pending case with a stamp in the passport, Ukrainian special-act status), the issuing **voivode** (printed on the card) and the validity date. EU citizens and Poles skip this.
+- Work form: employee, civil contract (zlecenie / o dzieło), sole proprietorship (JDG), student, registered unemployed. `pl-start-here` asks all this in one go.
 - PESEL, current address, city/district (dzielnica), and whether there is an active meldunek.
 - Whether the user has Profil Zaufany and an e-Doręczenia address (`AE:PL-…`).
-- Employer(s): legal name, registered seat, KRS/NIP, dates, termination type.
+- Employer(s) or clients, if relevant to the task: legal name, registered seat, KRS/NIP, dates, termination type.
 - Family members living with the user (needed for insurance and benefits).
 
 ## 3. Verify, don't remember

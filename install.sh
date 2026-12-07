@@ -52,6 +52,7 @@ done
 
 # ChatGPT / claude.ai: upload one zip per skill (Skills -> Upload)
 if [ "$ACTION" = zip ]; then
+  command -v zip >/dev/null || { echo "zip is not installed" >&2; exit 1; }
   mkdir -p "$REPO/dist"; rm -f "$REPO/dist"/*.zip
   for s in "$SRC"/*/; do n="$(basename "$s")"; (cd "$SRC" && zip -qr "$REPO/dist/$n.zip" "$n" -x '*.DS_Store'); echo "  dist/$n.zip"; done
   echo "Upload each zip in ChatGPT (Skills > Add > Upload) or claude.ai (Settings > Capabilities > Skills)."; exit 0
@@ -65,21 +66,38 @@ if [ ${#TARGETS[@]} -eq 0 ] && [ ${#DIRS[@]} -eq 0 ] && [ -z "$PROJECT" ]; then
   [ ${#TARGETS[@]} -eq 0 ] && { echo "No agent config dir found. Use: ./install.sh claude|codex|gemini|antigravity|copilot|cursor|agents or --dir PATH"; exit 1; }
 fi
 
-for a in "${TARGETS[@]:-}"; do [ -n "$a" ] && DIRS+=("$(agent_dir "$a")"); done
+for a in "${TARGETS[@]:-}"; do
+  [ -n "$a" ] || continue
+  d="$(agent_dir "$a")" || exit 2          # unknown agent name: stop instead of using an empty path
+  DIRS+=("$d")
+done
 if [ -n "$PROJECT" ]; then
   DIRS+=("$PROJECT/.claude/skills" "$PROJECT/.agents/skills")
 fi
 
+# A target is "ours" if it is a symlink into this repo's skills/ or a copy carrying our marker file.
+ours() {
+  local t="$1"
+  if [ -L "$t" ]; then case "$(readlink "$t")" in "$SRC"/*) return 0 ;; esac; return 1; fi
+  [ -f "$t/.pl-gov-skills" ]
+}
+
 install_into() {
-  local dest="$1"; mkdir -p "$dest"
+  local dest="$1"
+  [ -n "$dest" ] || { echo "empty target directory" >&2; exit 2; }
+  mkdir -p "$dest"
+  # links to skills that were renamed or removed from the repo
+  for t in "$dest"/pl-*; do
+    if [ -L "$t" ] && ours "$t" && [ ! -e "$t" ]; then rm -f "$t"; echo "  removed stale $t"; fi
+  done
   for s in "$SRC"/*/; do
     local name; name="$(basename "$s")"
     local t="$dest/$name"
     if [ "$ACTION" = uninstall ]; then
-      if [ -L "$t" ] || [ -f "$t/.pl-gov-skills" ]; then rm -rf "$t"; echo "  removed $t"; fi
+      if ours "$t"; then rm -rf "$t"; echo "  removed $t"; fi
       continue
     fi
-    if [ -e "$t" ] && [ ! -L "$t" ] && [ ! -f "$t/.pl-gov-skills" ]; then
+    if { [ -e "$t" ] || [ -L "$t" ]; } && ! ours "$t"; then
       echo "  skip $t (exists, not ours)"; continue
     fi
     rm -rf "$t"
