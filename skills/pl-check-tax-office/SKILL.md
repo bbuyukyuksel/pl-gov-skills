@@ -34,6 +34,10 @@ These rules change yearly. Verify each deadline and amount on podatki.gov.pl for
 6. **Payments:** the balance of the tax account (mikrorachunek podatkowy), arrears, refunds, and their status.
 7. **e-US inbox:** letters, decisions, requests. Note deadlines; a letter counts as delivered as per `pl-check-box`.
 
+## Income outside the PIT-11
+
+Do any of these apply: shares, ETFs, CFDs, crypto, foreign savings interest or dividends, a foreign broker or app? If yes, use `pl-report-extra-income`. It usually means a separate **PIT-38**, and Twój e-PIT pre-fills that only from PIT-8C.
+
 ## Job loss / new job specifics
 
 - Severance pay (odprawa) is taxed as employment income on the PIT-11.

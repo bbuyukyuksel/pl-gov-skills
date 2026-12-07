@@ -24,7 +24,7 @@ These skills turn your AI coding agent into a careful assistant for exactly that
 
 - 🔎 **finds the competent authority** and its **official** address (including the e-Doręczenia `AE:PL-…` box), checked on the authority's own site;
 - 📄 **checks your documents** before you use them: unsigned annexes, expired leases, missing pages, translation errors;
-- 🧭 **walks the gov portals with you**: praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy, MojePPK;
+- 🧭 **walks the gov portals with you**: praca.gov.pl, eZUS, e-Doręczenia, gov.pl, e-Urząd Skarbowy (incl. PIT-38), MojePPK;
 - ✍️ **leaves every legal act to you**: you log in, sign with Profil Zaufany and press *send*; the agent never types your IBAN or passwords;
 - 🗂️ **files every proof** (UPO, potwierdzenie wysłania / otrzymania) into a tidy case folder and keeps a running case log.
 
@@ -40,6 +40,7 @@ The skills were written from hands-on use of the real portals, so they include t
 | [`pl-register-address`](skills/pl-register-address/SKILL.md) | *"do I have meldunek?"*, *"register my address"* | Check the PESEL register, validate the lease and annexes, merge them into one PDF, choose online or office (online is **PL/EU/EFTA only**), prepare the form, find the office |
 | [`pl-check-zus`](skills/pl-check-zus/SKILL.md) | *"check my ZUS"*, *"am I insured?"* | Contribution history, insurance titles, employer deregistration (ZWUA), NFZ status, the **365 days / 18 months** benefit test, a written summary |
 | [`pl-check-ppk`](skills/pl-check-ppk/SKILL.md) | *"where is my PPK?"*, *"PPK at my new job"*, *"PPK if I leave Poland"* | All PPK accounts on MojePPK via login.gov.pl (**no need to ask HR**). Also: getting into the institution's portal, PPK at a new job (opt-out, re-enrolment, transfer), tax and ZUS effects, and options when leaving Poland |
+| [`pl-report-extra-income`](skills/pl-report-extra-income/SKILL.md) | *"do I declare my stocks / crypto / savings interest?"*, *"PIT-38"* | Income outside the PIT-11: PIT-38 for foreign or app brokers without PIT-8C, CFD, crypto, foreign dividends and interest. Applies the **NBP rate from the day before** (helper script), FIFO, foreign tax credit and loss / crypto-cost carry-forward, and attaches **PIT/ZG only where it applies**. Built from the MF brochure and the PIT act |
 | [`pl-check-tax-office`](skills/pl-check-tax-office/SKILL.md) | *"which urząd skarbowy?"*, *"my PIT"* | Competent tax office, PIT-11s, Twój e-PIT, balance and arrears, e-US inbox |
 
 ## Install
@@ -153,6 +154,7 @@ I moved flats. Here is the new rental agreement; can I register my address onlin
 Anything new in my e-Doręczenia inbox? Summarise it and list the deadlines.
 Which tax office am I under, and have all my PIT-11s arrived?
 I left my job last month. What should I still get from my old employer, and is my PPK money safe?
+I sold some ETFs on a foreign app and earned interest on a savings vault abroad. What do I file, and how much do I owe?
 ```
 
 A typical job-loss run:

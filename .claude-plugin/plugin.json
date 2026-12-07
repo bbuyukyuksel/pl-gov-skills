@@ -1,7 +1,7 @@
 {
   "name": "pl-gov",
-  "version": "0.2.0",
-  "description": "Skills for foreigners dealing with Polish administration: e-Doręczenia, job loss / new job (voivode, labour office KRB), meldunek, ZUS, PPK and tax office checks.",
+  "version": "0.3.0",
+  "description": "Skills for foreigners dealing with Polish administration: e-Doręczenia, job loss / new job (voivode, labour office KRB), meldunek, ZUS, PPK and tax office checks, PIT-38 for investment and crypto income.",
   "author": {
     "name": "bbuyukyuksel",
     "url": "https://github.com/bbuyukyuksel"
@@ -15,7 +15,9 @@
     "meldunek",
     "blue-card",
     "e-doreczenia",
-    "ppk"
+    "ppk",
+    "pit-38",
+    "crypto-tax"
   ],
   "homepage": "https://github.com/bbuyukyuksel/pl-gov-skills",
   "repository": "https://github.com/bbuyukyuksel/pl-gov-skills"
