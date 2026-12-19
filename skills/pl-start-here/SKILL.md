@@ -2,7 +2,7 @@
 name: pl-start-here
 description: Entry point for anyone dealing with Polish administration - Polish citizens, EU/EFTA citizens, Ukrainians under the special act, and other foreigners (work permit, Blue Card, student, family member). Builds a short profile once (citizenship group, residence title, work form, family, what happened), then routes to the right pl-* skills in the right order and warns about the first deadlines. Use when the user's question is broad or unclear ("I just moved to Poland", "I lost my job", "what do I need to do", "I'm starting a new job", "I'm leaving Poland", "help me with Polish bureaucracy") or before the first task in a new case.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
 ---
@@ -38,6 +38,7 @@ Never ask for document numbers, PESEL or addresses here; the specific skill asks
 | **Sick or caring for a sick child** | `pl-sick-leave` | unemployed: tell the labour office within 2 days |
 | **Children: benefits** | `pl-family-benefits` | benefit periods and application windows in the skill |
 | **Starting a business / B2B** | (non-EU) check the residence title first in `pl-start-business` → `pl-digital-identity` | tax-form choice deadline in the skill |
+| **Doctor: LEK exam (apply, check, result)** | `pl-lek-exam` → `pl-deadlines` | application: 30 November (February session) / 15 July (September session) |
 | **Moving flat** | `pl-register-address` (wymeldowanie + zameldowanie) → tell the labour office / voivode if relevant | as above |
 | **Leaving Poland** | `pl-register-address` (wymeldowanie) → `pl-check-ppk` (section E) → `pl-check-zus` → next year's tax return | before leaving |
 | **Lots of dates to keep track of** | `pl-deadlines` (one calendar for the case) | |

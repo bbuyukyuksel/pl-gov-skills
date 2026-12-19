@@ -25,6 +25,7 @@ When the user asks for help with Polish administration as a foreigner, open the 
 - [pl-sick-leave](skills/pl-sick-leave/SKILL.md): sick leave (e-ZLA), sick pay and ZUS benefit, care allowance, controls.
 - [pl-family-benefits](skills/pl-family-benefits/SKILL.md): 800+, Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start.
 - [pl-start-business](skills/pl-start-business/SKILL.md): sole proprietorship (JDG): eligibility, CEIDG, tax forms, ZUS stages, VAT, KSeF.
+- [pl-lek-exam](skills/pl-lek-exam/SKILL.md): medical final exam LEK via SMK/CEM: deadlines, date, fees, finding the application, fixing personal data, contacting CEM, exam day, result and e-certificate.
 
 Hard rules (repeated from pl-gov-basics):
 - Freshness (pl-gov-basics §6): mention the skill's verification date once; re-verify on the official source what you rely on for a submission or payment; ask only if something changed.
