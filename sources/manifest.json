@@ -1206,6 +1206,38 @@
       ],
       "note": "only the page heading is watched; re-read on review",
       "reviewed": "2026-12-07"
+    },
+    {
+      "id": "cem-lek-info",
+      "title": "CEM: Lekarski Egzamin Końcowy (LEK) - informacje",
+      "kind": "page",
+      "url": "https://www.cem.edu.pl/lek_info.php",
+      "must_contain": [
+        "Najbliższy LEK zostanie przeprowadzony w dniu 20 lutego 2027",
+        "30 listopada roku kalendarzowego poprzedzającego",
+        "nie może on przystąpić do egzaminu",
+        "co najmniej 56 %",
+        "Opłatą egzaminacyjną (250,00 zł)"
+      ],
+      "used_by": [
+        "pl-lek-exam"
+      ],
+      "reviewed": "2026-12-19"
+    },
+    {
+      "id": "cem-contact",
+      "title": "CEM: Kontakt z CEM",
+      "kind": "page",
+      "url": "https://www.cem.edu.pl/kontakty.php",
+      "must_contain": [
+        "Informacje dotyczące: LEK, LDEK",
+        "/CEM_LODZ/skrytka",
+        "nie spełnia tych wymogów"
+      ],
+      "used_by": [
+        "pl-lek-exam"
+      ],
+      "reviewed": "2026-12-19"
     }
   ]
 }

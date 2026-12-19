@@ -21,7 +21,7 @@
 
 ---
 
-<!-- translation-of: 0.6.0 -->
+<!-- translation-of: 0.7.0 -->
 > README.md'nin 0.5.0 sürümü (2026-12-07) için çevirisidir. Esas metin İngilizce sürümdür: ikisi farklıysa İngilizce sürüm geçerlidir.
 
 Oturum iznini yenilemek, iş değiştirmek, taşınmak, PIT beyannamesi vermek, hastalık izni, çocuk yardımları ya da hâlâ sigortalı olup olmadığınızı merak etmek: bunların her biri farklı bir kurum, farklı bir portal ve farklı bir süre demek, hepsi de Lehçe.
@@ -59,6 +59,7 @@ Skill'ler önce expat'ler ve diğer yabancılar için yazıldı, ama AB vatanda�
 | [`pl-sick-leave`](skills/pl-sick-leave/SKILL.md) | *"L4'teyim"*, *"hastalık ödememi kim yapar?"*, *"zasiłek opiekuńczy"* | e-ZLA, duruma göre işveren hastalık ödemesi ve ZUS hastalık parası, bekleme süreleri, 182/270 gün, iş bittikten sonra ödenek, bakım ödeneği, hastalık izni sırasında kurallar ve denetimler (2026 değişiklikleri) |
 | [`pl-family-benefits`](skills/pl-family-benefits/SKILL.md) | *"800+"*, *"babciowe"*, *"becikowe"* | 800+ (yabancılar için 2026 çalışma ve okul şartlarıyla), Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start: tutarlar, şartlar, nasıl başvurulur, neler bildirilmeli |
 | [`pl-start-business`](skills/pl-start-business/SKILL.md) | *"JDG açmak istiyorum"*, *"B2B sözleşme"*, *"ryczałt %12"* | Kimler JDG açabilir (oturum belgesine göre, art. 4), CEIDG kaydı, vergi seçeneklerinin karşılaştırması, 2026 tutarlarıyla ZUS aşamaları, KDV sınırı, KSeF, düzenli yükümlülükler |
+| [`pl-lek-exam`](skills/pl-lek-exam/SKILL.md) | *"LEK kaydım nerede?"*, *"LEK sınav tarihi"*, *"SMK'da ismim yanlış"* | SMK ve CEM üzerinden LEK tıp sınavı: kimler girebilir, başvuru süreleri (30 Kasım / 15 Temmuz), sıradaki tarih, ücretler, yeni SMK'da başvuruyu bulma, CEM belgeye basmadan kişisel verileri düzeltme, CEM ile iletişim (e-posta / ePUAP), sınav günü, sonuç ve e-belge |
 
 ## Kurulum
 

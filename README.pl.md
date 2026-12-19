@@ -21,7 +21,7 @@
 
 ---
 
-<!-- translation-of: 0.6.0 -->
+<!-- translation-of: 0.7.0 -->
 > Tłumaczenie pliku README.md dla wersji 0.5.0 (2026-12-07). Punktem odniesienia jest wersja angielska: jeśli coś się różni, obowiązuje ona.
 
 Przedłużenie karty pobytu, zmiana pracy, przeprowadzka, rozliczenie PIT, zwolnienie lekarskie, świadczenia na dzieci albo pytanie, czy nadal masz ubezpieczenie: każda z tych spraw to inny urząd, inny portal i inny termin, a wszystko po polsku.
@@ -59,6 +59,7 @@ Umiejętności powstały na podstawie praktycznego korzystania z prawdziwych por
 | [`pl-sick-leave`](skills/pl-sick-leave/SKILL.md) | *„jestem na L4”*, *„kto płaci za chorobowe?”*, *„zasiłek opiekuńczy”* | e-ZLA, wynagrodzenie chorobowe a zasiłek chorobowy z ZUS w zależności od statusu, okresy wyczekiwania, 182/270 dni, zasiłek po ustaniu zatrudnienia, zasiłek opiekuńczy, zasady i kontrole w czasie zwolnienia (zmiany z 2026 r.) |
 | [`pl-family-benefits`](skills/pl-family-benefits/SKILL.md) | *„800+”*, *„babciowe”*, *„becikowe”* | 800+ (z warunkami dotyczącymi pracy i nauki w szkole, które od 2026 r. obowiązują cudzoziemców), Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start: kwoty, warunki, jak złożyć wniosek, co zgłaszać |
 | [`pl-start-business`](skills/pl-start-business/SKILL.md) | *„chcę otworzyć JDG”*, *„umowa B2B”*, *„ryczałt 12%”* | Kto może prowadzić JDG (tytuły pobytowe, art. 4), rejestracja w CEIDG, porównanie form opodatkowania, etapy składek ZUS z kwotami na 2026 r., limit VAT, KSeF, bieżące obowiązki |
+| [`pl-lek-exam`](skills/pl-lek-exam/SKILL.md) | *„gdzie jest mój wniosek na LEK?”*, *„termin LEK”*, *„błędne dane w SMK”* | Lekarski Egzamin Końcowy przez SMK i CEM: kto może przystąpić, terminy zgłoszeń (30 listopada / 15 lipca), najbliższy termin, opłaty, wniosek w nowym SMK, poprawa danych zanim CEM umieści je na dokumentach, kontakt z CEM (e-mail a ePUAP), dzień egzaminu, wynik i e-zaświadczenie |
 
 ## Instalacja
 

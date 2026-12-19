@@ -2,7 +2,7 @@
 name: pl-gov-basics
 description: Shared ground rules for helping a foreigner living in Poland with Polish government portals (gov.pl, Profil Zaufany, e-Doręczenia, ZUS PUE/eZUS, praca.gov.pl, e-Urząd Skarbowy, voivode offices). Read this before any other pl-* skill, or when the user asks for help with Polish bureaucracy, residence permits, meldunek, ZUS, the tax office or the labour office.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   last-verified: "2026-12-07"
   review-after: "2027-06-07"
 ---
@@ -170,3 +170,4 @@ Only when the user asks for it, or says yes after being offered. Never from insi
 - `pl-sick-leave`: sick leave (e-ZLA), sick pay and ZUS benefit, care allowance, controls.
 - `pl-family-benefits`: 800+, Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start.
 - `pl-start-business`: sole proprietorship (JDG): eligibility, CEIDG, tax forms, ZUS stages, VAT, KSeF.
+- `pl-lek-exam`: medical final exam LEK (SMK/CEM): deadlines, date, fees, personal-data fixes, exam day, result.

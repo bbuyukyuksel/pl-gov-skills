@@ -56,6 +56,7 @@ The skills were written from hands-on use of the real portals, so they include t
 | [`pl-sick-leave`](skills/pl-sick-leave/SKILL.md) | *"I'm on L4"*, *"who pays my sick pay?"*, *"zasiłek opiekuńczy"* | e-ZLA, sick pay vs ZUS sickness benefit by status, waiting periods, 182/270 days, benefit after the job ends, care allowance, rules and controls during sick leave (2026 changes) |
 | [`pl-family-benefits`](skills/pl-family-benefits/SKILL.md) | *"800+"*, *"babciowe"*, *"becikowe"* | 800+ (with the 2026 work and school conditions for foreigners), Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start: amounts, conditions, how to apply, what to report |
 | [`pl-start-business`](skills/pl-start-business/SKILL.md) | *"open a JDG"*, *"B2B contract"*, *"ryczałt 12%"* | Who may run a JDG (residence titles, art. 4), CEIDG registration, tax forms compared, ZUS stages with 2026 amounts, VAT limit, KSeF, ongoing duties |
+| [`pl-lek-exam`](skills/pl-lek-exam/SKILL.md) | *"where is my LEK application?"*, *"LEK date"*, *"my name is wrong in SMK"* | Medical final exam LEK via SMK and CEM: who may sit it, deadlines (30 Nov / 15 Jul), next date, fees, finding the application in the new SMK, fixing personal data before CEM prints it, contacting CEM (e-mail vs ePUAP), exam day, result and e-certificate |
 
 ## Install
 

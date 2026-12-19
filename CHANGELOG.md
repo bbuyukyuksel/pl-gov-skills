@@ -2,6 +2,10 @@
 
 Repo versions follow SemVer (`.claude-plugin/plugin.json`). Each skill also has its own `metadata.version`, `last-verified` and `review-after` in its front matter.
 
+## 0.7.0 — 2026-12-19
+- **New skill `pl-lek-exam`** (1.0.0): the medical final exam LEK through SMK and CEM. Who may sit it, application deadlines (30 November / 15 July), the next date (20 February 2027, may change), fees and payment, finding the application in the new SMK (the old version does not list it), checking and fixing personal data before CEM prints it (a submitted application keeps its data; ask CEM), CEM and SMK help contacts (e-mail is not a formal letter; ePUAP / e-Doręczenia), exam day, result and the electronic certificate. Verification log in `sources/verification/pl-lek-exam.md`; two CEM pages watched.
+- `pl-start-here` 1.1.0: route for doctors (LEK). `pl-gov-basics` 1.4.1: related-skills list.
+
 ## 0.6.0 — 2026-12-07
 - **Chat apps:** `./install.sh --chat` builds `dist/chat/` (short `instructions.md` + one `pl-gov-skills-knowledge.md` with every skill) for a Gemini Gem, a ChatGPT GPT or Project, or a Claude Project; the release ships it as `pl-gov-skills-chat.zip`. README (all languages) covers ChatGPT, Gemini and claude.ai: browser agents (Claude in Chrome, ChatGPT agent mode, Gemini's browser agent) and skill or knowledge upload.
 - `pl-gov-basics` 1.4.0: new §5a, browser agent or guided chat. Remote browsers (save proofs locally, uploads go to the provider); guided mode gives one step at a time with the official URL and the exact Polish label, asks for a read-back, and keeps the case log in the chat.

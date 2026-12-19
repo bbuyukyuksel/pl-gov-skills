@@ -21,7 +21,7 @@
 
 ---
 
-<!-- translation-of: 0.6.0 -->
+<!-- translation-of: 0.7.0 -->
 > Traducción de README.md para la versión 0.5.0 (2026-12-07). La versión en inglés es la de referencia: si no coinciden, vale la inglesa.
 
 Renovar el permiso de residencia, cambiar de trabajo, mudarse de piso, presentar el PIT (declaración de la renta), una baja por enfermedad, las prestaciones por hijos o la duda de si sigues asegurado: cada una de estas cosas pasa por otra oficina, otro portal y otro plazo, y todo en polaco.
@@ -59,6 +59,7 @@ Las skills se escribieron a partir del uso real de los portales, así que incluy
 | [`pl-sick-leave`](skills/pl-sick-leave/SKILL.md) | *"estoy de L4"*, *"¿quién me paga la baja?"*, *"zasiłek opiekuńczy"* | e-ZLA, salario por enfermedad frente a prestación por enfermedad del ZUS según la situación, periodos de carencia, 182/270 días, prestación tras terminar el empleo, prestación por cuidado, reglas y controles durante la baja (cambios de 2026) |
 | [`pl-family-benefits`](skills/pl-family-benefits/SKILL.md) | *"800+"*, *"babciowe"*, *"becikowe"* | 800+ (con las condiciones de trabajo y escolarización de 2026 para extranjeros), Aktywny rodzic, becikowe, zasiłek rodzinny, Dobry Start: importes, requisitos, cómo solicitarlas, qué hay que comunicar |
 | [`pl-start-business`](skills/pl-start-business/SKILL.md) | *"abrir una JDG"*, *"contrato B2B"*, *"ryczałt 12%"* | Quién puede tener una JDG (empresa individual; títulos de residencia, art. 4), alta en CEIDG, comparación de formas de tributación, etapas del ZUS con los importes de 2026, límite del IVA, KSeF, obligaciones periódicas |
+| [`pl-lek-exam`](skills/pl-lek-exam/SKILL.md) | *"¿dónde está mi solicitud del LEK?"*, *"fecha del LEK"*, *"mi nombre está mal en SMK"* | Examen final de medicina LEK vía SMK y CEM: quién puede presentarse, plazos (30 nov / 15 jul), próxima fecha, tasas, encontrar la solicitud en el nuevo SMK, corregir datos personales antes de que CEM los imprima, contactar con CEM (e-mail o ePUAP), día del examen, resultado y certificado electrónico |
 
 ## Instalación
 
